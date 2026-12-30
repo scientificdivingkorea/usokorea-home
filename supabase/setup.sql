@@ -29,6 +29,11 @@ create table if not exists public.notices (
 );
 alter table public.notices enable row level security;
 
+-- 새 Supabase 프로젝트는 표 권한을 자동으로 주지 않아요. 아래 권한 + 정책(RLS)이 함께 있어야 동작해요.
+grant usage on schema public to anon, authenticated;
+grant select on public.notices to anon, authenticated;
+grant insert, update, delete on public.notices to authenticated;
+
 drop policy if exists "누구나 읽기" on public.notices;
 create policy "누구나 읽기" on public.notices for select using (true);
 drop policy if exists "관리자 쓰기" on public.notices;

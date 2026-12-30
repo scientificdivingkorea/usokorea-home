@@ -240,7 +240,18 @@ button.ntitle{width:100%;font-family:inherit;cursor:pointer;text-align:left}
 .mbox .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:var(--card);color:var(--ink);font-size:24px;cursor:pointer}
 .vmeta{color:var(--sub);font-size:14px;margin-bottom:8px}
 .vmeta b{color:var(--coral)}
-.vgal{display:grid;gap:10px;margin-top:18px}.vgal img{display:block;width:100%;border-radius:16px}
+.vgalw{margin-top:18px;position:relative}
+.vbadge{position:absolute;top:10px;right:10px;z-index:1;background:rgba(4,29,56,.78);color:#fff;font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;pointer-events:none}
+.vgal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:flex-start;border-radius:16px;overscroll-behavior-x:contain}
+.vgal::-webkit-scrollbar{display:none}
+.vgal img{flex:0 0 100%;width:100%;height:auto;display:block;scroll-snap-align:start;border-radius:16px;background:var(--card)}
+.vctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
+.vctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.vctl button:disabled{opacity:.35;cursor:default}
+.vctl span{min-width:64px;text-align:center;font-weight:700;font-size:15px}
+.vctl span b{color:var(--coral)}
+.vdots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.vdots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.vdots i.on{background:var(--deep)}
 .vbody{margin-top:18px;white-space:pre-wrap;line-height:1.75}
 #vLinkWrap{margin-top:20px}
 .vadmin{display:flex;gap:8px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
@@ -263,7 +274,10 @@ button.ntitle{width:100%;font-family:inherit;cursor:pointer;text-align:left}
 .ethumbs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.ethumbs:empty{display:none}
 .ethumbs li{position:relative;aspect-ratio:4/5}.ethumbs img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
 .tdel{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:18px;line-height:1;cursor:pointer}
-.tbadge,.tcover{position:absolute;left:4px;bottom:4px;font:700 12px "Noto Sans KR",sans-serif;border-radius:6px;padding:4px 7px}.tbadge{background:#ff5b3a;color:#fff}.tcover{border:0;background:rgba(255,255,255,.92);color:#0c1b2b;cursor:pointer}
+.tbadge,.tno{position:absolute;left:4px;top:4px;font:700 12px "Noto Sans KR",sans-serif;border-radius:6px;padding:3px 7px}.tbadge{background:#ff5b3a;color:#fff}.tno{background:rgba(0,0,0,.6);color:#fff}
+.tmove{position:absolute;left:4px;right:4px;bottom:4px;display:flex;justify-content:space-between}
+.tmove button{width:36px;height:32px;border:0;border-radius:8px;background:rgba(255,255,255,.94);color:#0c1b2b;font-size:18px;font-weight:900;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.tmove button:disabled{visibility:hidden}
 .ecount{font-size:14px;color:var(--sub);font-weight:500}
 .file input{position:absolute;width:1px;height:1px;opacity:0}
 .file{position:relative}
@@ -387,7 +401,7 @@ button.ntitle{width:100%;font-family:inherit;cursor:pointer;text-align:left}
   <div class="mbox"><button class="x" data-mclose aria-label="닫기">×</button>
     <p class="vmeta" id="vMeta"></p>
     <h3 id="vTitle"></h3>
-    <div class="vgal" id="vGal" hidden></div>
+    <div class="vgalw" id="vGalW" hidden><span class="vbadge" id="vBadge" aria-hidden="true"></span><div class="vgal" id="vGal" tabindex="0" aria-label="사진 넘겨 보기"></div><div class="vctl" id="vCtl"><button type="button" id="vPrev" aria-label="이전 사진">‹</button><span id="vCount" aria-live="polite"></span><button type="button" id="vNext" aria-label="다음 사진">›</button></div><div class="vdots" id="vDots" aria-hidden="true"></div></div>
     <div class="vbody" id="vBody"></div>
     <p id="vLinkWrap" hidden><a class="btn c" id="vLink" rel="noopener">자세히 보기 ↗</a></p>
     <div class="vadmin" id="vAdmin" hidden><button class="btn o2" id="vEdit">수정</button><button class="btn o2 danger" id="vDel">삭제</button></div>
@@ -404,7 +418,7 @@ button.ntitle{width:100%;font-family:inherit;cursor:pointer;text-align:left}
       <label class="full">한 줄 요약 (카드에 보여요)<input id="eSub" maxlength="80" placeholder="예) 2월 6일(토) 개강 · 정원 8명"></label>
       <label class="full">본문<textarea id="eBody" rows="8" placeholder="일정, 장소, 비용, 신청 방법 등을 적어주세요"></textarea></label>
       <div class="full eimg">
-        <span class="lab">사진 (선택, 최대 10장 · 첫 번째 사진이 대표 이미지예요)</span>
+        <span class="lab">사진 (선택, 최대 10장 · ‹ › 로 순서를 바꿔요 · 1번 사진이 대표 이미지예요)</span>
         <ul class="ethumbs" id="eThumbs"></ul>
         <div class="eimgrow"><label class="btn o2 file">사진 선택 (여러 장 가능)<input id="eFile" type="file" accept="image/*" multiple></label><span class="ecount" id="eCount"></span></div>
       </div>
@@ -968,11 +982,19 @@ const openM=m=>{lastFocus=document.activeElement;m.classList.add("open");(m.quer
 const closeM=m=>{m.classList.remove("open");lastFocus?.focus?.()};
 for(const m of [nm,nv,ne,nc])m.addEventListener("click",e=>{if(e.target===m||e.target.closest("[data-mclose]")){e.preventDefault();closeM(m)}});
 addEventListener("keydown",e=>{if(e.key==="Escape")for(const m of [nc,ne,nv,nm])if(m.classList.contains("open")){closeM(m);break}});
-let cur=null;
+let cur=null,vi=0;
+const vN=()=>$("vGal").children.length;
+const setV=i=>{const n=vN();vi=Math.max(0,Math.min(i,n-1));$("vCount").innerHTML=`<b>${vi+1}</b> / ${n}`;$("vBadge").textContent=`${vi+1} / ${n} · 옆으로 넘겨 보세요`;$("vPrev").disabled=vi===0;$("vNext").disabled=vi>=n-1;[...$("vDots").children].forEach((d,k)=>d.classList.toggle("on",k===vi))};
+const goV=i=>{const g=$("vGal"),c=g.children[Math.max(0,Math.min(i,vN()-1))];if(c)g.scrollTo({left:c.offsetLeft-g.offsetLeft,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+let vraf=0;
+$("vGal").addEventListener("scroll",()=>{cancelAnimationFrame(vraf);vraf=requestAnimationFrame(()=>{const g=$("vGal");setV(Math.round(g.scrollLeft/(g.clientWidth+12)))})});
+$("vPrev").addEventListener("click",()=>goV(vi-1));
+$("vNext").addEventListener("click",()=>goV(vi+1));
+$("vGal").addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();goV(vi+1)}if(e.key==="ArrowLeft"){e.preventDefault();goV(vi-1)}});
 const showPost=id=>{const p=posts.find(x=>x.id===id);if(!p)return;cur=p;
   $("vMeta").innerHTML=`<b>${esc(catName(p.cat))}</b> · ${esc(fmtDate(p.date))}`;
   $("vTitle").textContent=p.title;
-  const g=$("vGal"),gi=p.imgs||[];g.innerHTML=gi.map((x,i)=>`<img src="${esc(x.url)}" alt="${esc(p.title)} 사진 ${i+1}" loading="lazy">`).join("");g.hidden=!gi.length;
+  const g=$("vGal"),gi=p.imgs||[];g.innerHTML=gi.map((x,i)=>`<img src="${esc(x.url)}" alt="${esc(p.title)} 사진 ${i+1} / ${gi.length}"${i>1?' loading="lazy"':""}>`).join("");$("vGalW").hidden=!gi.length;$("vCtl").hidden=$("vDots").hidden=$("vBadge").hidden=gi.length<2;g.scrollLeft=0;$("vDots").innerHTML=gi.map(()=>"<i></i>").join("");setV(0);
   $("vBody").textContent=p.body||p.sub||"";
   const l=safeLink(p.link);$("vLinkWrap").hidden=!l;if(l)$("vLink").href=l;
   $("vAdmin").hidden=!isAdmin;openM(nv)};
@@ -983,7 +1005,7 @@ $("nlist").addEventListener("click",e=>{const b=e.target.closest("[data-pid]");i
 /* editor */
 $("eCat").innerHTML=NCATS.slice(1).map(([k,t])=>`<option value="${k}">${t}</option>`).join("");
 const MAXIMG=10;let editId=null,eImgs=[];
-const drawThumbs=()=>{$("eThumbs").innerHTML=eImgs.map((x,i)=>`<li><img src="${esc(x.url)}" alt="">${i?`<button type="button" class="tcover" data-cover="${i}">대표로</button>`:'<span class="tbadge">대표</span>'}<button type="button" class="tdel" data-del="${i}" aria-label="${i+1}번째 사진 빼기">×</button></li>`).join("");
+const drawThumbs=()=>{const n=eImgs.length;$("eThumbs").innerHTML=eImgs.map((x,i)=>`<li><img src="${esc(x.url)}" alt="${i+1}번 사진">${i?`<span class="tno">${i+1}</span>`:'<span class="tbadge">1 대표</span>'}<button type="button" class="tdel" data-del="${i}" aria-label="${i+1}번 사진 빼기">×</button><div class="tmove"><button type="button" data-mv="${i}" data-d="-1" aria-label="${i+1}번 사진을 앞으로"${i?"":" disabled"}>‹</button><button type="button" data-mv="${i}" data-d="1" aria-label="${i+1}번 사진을 뒤로"${i<n-1?"":" disabled"}>›</button></div></li>`).join("");
   $("eCount").textContent=eImgs.length?`${eImgs.length} / ${MAXIMG}장`:"";$("eFile").closest("label").hidden=eImgs.length>=MAXIMG};
 const openEditor=p=>{editId=p?p.id:null;eImgs.forEach(x=>x.file&&URL.revokeObjectURL(x.url));eImgs=(p?.imgs||[]).map(x=>({path:x.path,url:x.url}));
   $("eHead").textContent=p?"글 수정":"새 글 쓰기";
@@ -997,10 +1019,10 @@ $("vEdit").addEventListener("click",()=>{closeM(nv);openEditor(cur)});
 $("eFile").addEventListener("change",e=>{const all=[...e.target.files],fs=all.filter(f=>f.type.startsWith("image/")),room=MAXIMG-eImgs.length,m=$("eMsg");
   m.style.color="#c0331a";m.textContent=fs.length>room?`사진은 최대 ${MAXIMG}장까지예요. ${room}장만 추가했어요.`:fs.length<all.length?"사진이 아닌 파일은 뺐어요.":"";
   fs.slice(0,room).forEach(f=>eImgs.push({file:f,url:URL.createObjectURL(f)}));e.target.value="";drawThumbs()});
-$("eThumbs").addEventListener("click",e=>{const d=e.target.closest("[data-del]"),c=e.target.closest("[data-cover]");
-  if(d){const [x]=eImgs.splice(+d.dataset.del,1);if(x.file)URL.revokeObjectURL(x.url)}
-  if(c){const [x]=eImgs.splice(+c.dataset.cover,1);eImgs.unshift(x)}
-  drawThumbs()});
+$("eThumbs").addEventListener("click",e=>{const d=e.target.closest("[data-del]"),mv=e.target.closest("[data-mv]");
+  if(d){const [x]=eImgs.splice(+d.dataset.del,1);if(x.file)URL.revokeObjectURL(x.url);drawThumbs();return}
+  if(mv){const i=+mv.dataset.mv,j=i+(+mv.dataset.d);if(j<0||j>=eImgs.length)return;[eImgs[i],eImgs[j]]=[eImgs[j],eImgs[i]];drawThumbs();
+    const t=$("eThumbs");(t.querySelector(`[data-mv="${j}"][data-d="${mv.dataset.d}"]:not(:disabled)`)||t.querySelector(`[data-mv="${j}"]:not(:disabled)`))?.focus()}});
 $("eForm").addEventListener("submit",async e=>{e.preventDefault();const m=$("eMsg");
   const title=$("eTitle").value.trim(),link=$("eLink").value.trim();
   if(!title){m.textContent="제목을 입력해 주세요.";return}

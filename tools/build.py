@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Claude 아티팩트 HTML(tools/source.html) → 웹앱 index.html 로 바꿉니다.
+"""tools/source.html → 웹앱 index.html 로 바꿉니다.
+(source.html 은 아티팩트에서 시작했지만 사진 여러 장 기능이 들어가 웹앱 전용이 되었어요.
+ 화면을 고칠 때는 이 파일을 고친 뒤 build.py 를 실행하세요.)
 
 사용법: python3 tools/build.py [아티팩트.html]
   - 인자를 주면 그 파일을 tools/source.html 로 복사한 뒤 변환합니다.
@@ -53,13 +55,7 @@ cut('(async()=>{\n  const cl=window.claude;', '\n})();\n')
 s = s.replace('\0', (ROOT / 'tools' / 'notices_data.js').read_text(encoding='utf-8'))
 rep('let posts=[],ncat="all",ni=0,isAdmin=false,ndb=null,nassets=null,loaded=false,loadErr="";',
     'let posts=[],ncat="all",ni=0,isAdmin=false,loaded=false,loadErr="";const NSTORE={ready:false};')
-rep('const imgUrl=p=>p.imgId?"/_blob/"+encodeURIComponent(p.imgId):"";', 'const imgUrl=p=>p.imgUrl||"";')
-rep('editId=p?p.id:null;eImg=p?.imgId||null;', 'editId=p?p.id:null;eImg=p?.img_path||null;')
-rep('setPrev(eImg?"/_blob/"+encodeURIComponent(eImg):"");$("eMsg").textContent="";$("eFile").closest(".eimg").hidden=!nassets;',
-    'setPrev(p?.imgUrl||"");$("eMsg").textContent="";')
 rep('if(!ndb){m.textContent=', 'if(!NSTORE.ready){m.textContent=')
-a = s.index('    if(eFileBlob){if(!nassets)'); b = s.index('createdAt:old?.createdAt||now,updatedAt:now});\n', a) + len('createdAt:old?.createdAt||now,updatedAt:now});\n')
-s = s[:a] + '    await NSTORE.save(editId,{cat:$("eCat").value,title,sub:$("eSub").value.trim(),body:$("eBody").value,date:$("eDate").value||today(),link,pinned:$("ePin").checked,img_path:eImg},eFileBlob,m);\n' + s[b:]
 rep('if(!cur||!ndb)return;', 'if(!cur||!NSTORE.ready)return;')
 rep('await ndb.doc("notices/"+cur.id).delete();', 'await NSTORE.remove(cur.id);')
 rep('for(const m of [nm,nv,ne,nc])m.addEventListener', 'for(const m of document.querySelectorAll(".modal"))m.addEventListener')

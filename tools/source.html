@@ -240,8 +240,7 @@ button.ntitle{width:100%;font-family:inherit;cursor:pointer;text-align:left}
 .mbox .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:var(--card);color:var(--ink);font-size:24px;cursor:pointer}
 .vmeta{color:var(--sub);font-size:14px;margin-bottom:8px}
 .vmeta b{color:var(--coral)}
-#vImg{display:block;width:100%;border-radius:16px;margin-top:18px}
-#vImg[hidden]{display:none}
+.vgal{display:grid;gap:10px;margin-top:18px}.vgal img{display:block;width:100%;border-radius:16px}
 .vbody{margin-top:18px;white-space:pre-wrap;line-height:1.75}
 #vLinkWrap{margin-top:20px}
 .vadmin{display:flex;gap:8px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
@@ -261,8 +260,11 @@ button.ntitle{width:100%;font-family:inherit;cursor:pointer;text-align:left}
 .egrid .chk{display:flex;align-items:center;gap:10px;font-weight:500}
 .egrid .chk input{width:22px;min-height:22px;height:22px}
 .eimgrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-#ePrev{width:96px;height:120px;object-fit:cover;border-radius:12px}
-#ePrev[hidden]{display:none}
+.ethumbs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.ethumbs:empty{display:none}
+.ethumbs li{position:relative;aspect-ratio:4/5}.ethumbs img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
+.tdel{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.tbadge,.tcover{position:absolute;left:4px;bottom:4px;font:700 12px "Noto Sans KR",sans-serif;border-radius:6px;padding:4px 7px}.tbadge{background:#ff5b3a;color:#fff}.tcover{border:0;background:rgba(255,255,255,.92);color:#0c1b2b;cursor:pointer}
+.ecount{font-size:14px;color:var(--sub);font-weight:500}
 .file input{position:absolute;width:1px;height:1px;opacity:0}
 .file{position:relative}
 .emsg{min-height:1.4em;margin-top:12px;font-size:14px;color:#c0331a}
@@ -385,7 +387,7 @@ button.ntitle{width:100%;font-family:inherit;cursor:pointer;text-align:left}
   <div class="mbox"><button class="x" data-mclose aria-label="닫기">×</button>
     <p class="vmeta" id="vMeta"></p>
     <h3 id="vTitle"></h3>
-    <img id="vImg" alt="" hidden>
+    <div class="vgal" id="vGal" hidden></div>
     <div class="vbody" id="vBody"></div>
     <p id="vLinkWrap" hidden><a class="btn c" id="vLink" rel="noopener">자세히 보기 ↗</a></p>
     <div class="vadmin" id="vAdmin" hidden><button class="btn o2" id="vEdit">수정</button><button class="btn o2 danger" id="vDel">삭제</button></div>
@@ -402,8 +404,9 @@ button.ntitle{width:100%;font-family:inherit;cursor:pointer;text-align:left}
       <label class="full">한 줄 요약 (카드에 보여요)<input id="eSub" maxlength="80" placeholder="예) 2월 6일(토) 개강 · 정원 8명"></label>
       <label class="full">본문<textarea id="eBody" rows="8" placeholder="일정, 장소, 비용, 신청 방법 등을 적어주세요"></textarea></label>
       <div class="full eimg">
-        <span class="lab">대표 이미지 (선택, 세로형 4:5 추천)</span>
-        <div class="eimgrow"><img id="ePrev" alt="" hidden><label class="btn o2 file">이미지 선택<input id="eFile" type="file" accept="image/*"></label><button class="btn o2" type="button" id="eImgDel" hidden>이미지 빼기</button></div>
+        <span class="lab">사진 (선택, 최대 10장 · 첫 번째 사진이 대표 이미지예요)</span>
+        <ul class="ethumbs" id="eThumbs"></ul>
+        <div class="eimgrow"><label class="btn o2 file">사진 선택 (여러 장 가능)<input id="eFile" type="file" accept="image/*" multiple></label><span class="ecount" id="eCount"></span></div>
       </div>
       <label class="full">연결 링크 (선택, https:// 로 시작)<input id="eLink" type="url" placeholder="예) 네이버 블로그 글 주소"></label>
       <label class="full chk"><input type="checkbox" id="ePin">맨 앞에 고정</label>
@@ -933,7 +936,7 @@ let posts=[],ncat="all",ni=0,isAdmin=false,ndb=null,nassets=null,loaded=false,lo
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const fmtDate=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?`${m[1]}.${m[2]}.${m[3]}`:""};
 const safeLink=u=>typeof u==="string"&&u.startsWith("https://")?u:"";
-const imgUrl=p=>p.imgId?"/_blob/"+encodeURIComponent(p.imgId):"";
+const imgUrl=p=>p.imgs?.[0]?.url||"";
 const catName=k=>(NCATS.find(c=>c[0]===k)||["","소식"])[1];
 const visible=()=>posts.filter(p=>ncat==="all"||p.cat===ncat).sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||String(b.date).localeCompare(String(a.date))||(b.createdAt||0)-(a.createdAt||0));
 const tabsHtml=()=>NCATS.map(([k,t])=>`<button role="tab" data-nc="${k}" aria-selected="${k===ncat}">${t}</button>`).join("");
@@ -969,7 +972,7 @@ let cur=null;
 const showPost=id=>{const p=posts.find(x=>x.id===id);if(!p)return;cur=p;
   $("vMeta").innerHTML=`<b>${esc(catName(p.cat))}</b> · ${esc(fmtDate(p.date))}`;
   $("vTitle").textContent=p.title;
-  const u=imgUrl(p),im=$("vImg");im.hidden=!u;if(u)im.src=u;else im.removeAttribute("src");
+  const g=$("vGal"),gi=p.imgs||[];g.innerHTML=gi.map((x,i)=>`<img src="${esc(x.url)}" alt="${esc(p.title)} 사진 ${i+1}" loading="lazy">`).join("");g.hidden=!gi.length;
   $("vBody").textContent=p.body||p.sub||"";
   const l=safeLink(p.link);$("vLinkWrap").hidden=!l;if(l)$("vLink").href=l;
   $("vAdmin").hidden=!isAdmin;openM(nv)};
@@ -979,19 +982,25 @@ $("nall").addEventListener("click",()=>openM(nm));
 $("nlist").addEventListener("click",e=>{const b=e.target.closest("[data-pid]");if(b){closeM(nm);showPost(b.dataset.pid)}});
 /* editor */
 $("eCat").innerHTML=NCATS.slice(1).map(([k,t])=>`<option value="${k}">${t}</option>`).join("");
-let editId=null,eImg=null,eFileBlob=null;
-const setPrev=src=>{const p=$("ePrev");p.hidden=!src;if(src)p.src=src;else p.removeAttribute("src");$("eImgDel").hidden=!src};
-const openEditor=p=>{editId=p?p.id:null;eImg=p?.imgId||null;eFileBlob=null;
+const MAXIMG=10;let editId=null,eImgs=[];
+const drawThumbs=()=>{$("eThumbs").innerHTML=eImgs.map((x,i)=>`<li><img src="${esc(x.url)}" alt="">${i?`<button type="button" class="tcover" data-cover="${i}">대표로</button>`:'<span class="tbadge">대표</span>'}<button type="button" class="tdel" data-del="${i}" aria-label="${i+1}번째 사진 빼기">×</button></li>`).join("");
+  $("eCount").textContent=eImgs.length?`${eImgs.length} / ${MAXIMG}장`:"";$("eFile").closest("label").hidden=eImgs.length>=MAXIMG};
+const openEditor=p=>{editId=p?p.id:null;eImgs.forEach(x=>x.file&&URL.revokeObjectURL(x.url));eImgs=(p?.imgs||[]).map(x=>({path:x.path,url:x.url}));
   $("eHead").textContent=p?"글 수정":"새 글 쓰기";
   $("eCat").value=p?.cat||(ncat!=="all"?ncat:"edu");$("eDate").value=p?.date||today();
   $("eTitle").value=p?.title||"";$("eSub").value=p?.sub||"";$("eBody").value=p?.body||"";
   $("eLink").value=p?.link||"";$("ePin").checked=!!p?.pinned;$("eFile").value="";
-  setPrev(eImg?"/_blob/"+encodeURIComponent(eImg):"");$("eMsg").textContent="";$("eFile").closest(".eimg").hidden=!nassets;
+  drawThumbs();$("eMsg").textContent="";
   openM(ne);$("eTitle").focus()};
 $("nNew").addEventListener("click",()=>openEditor(null));
 $("vEdit").addEventListener("click",()=>{closeM(nv);openEditor(cur)});
-$("eFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith("image/")){$("eMsg").textContent="이미지 파일만 올릴 수 있어요.";return}eFileBlob=f;setPrev(URL.createObjectURL(f))});
-$("eImgDel").addEventListener("click",()=>{eImg=null;eFileBlob=null;$("eFile").value="";setPrev("")});
+$("eFile").addEventListener("change",e=>{const all=[...e.target.files],fs=all.filter(f=>f.type.startsWith("image/")),room=MAXIMG-eImgs.length,m=$("eMsg");
+  m.style.color="#c0331a";m.textContent=fs.length>room?`사진은 최대 ${MAXIMG}장까지예요. ${room}장만 추가했어요.`:fs.length<all.length?"사진이 아닌 파일은 뺐어요.":"";
+  fs.slice(0,room).forEach(f=>eImgs.push({file:f,url:URL.createObjectURL(f)}));e.target.value="";drawThumbs()});
+$("eThumbs").addEventListener("click",e=>{const d=e.target.closest("[data-del]"),c=e.target.closest("[data-cover]");
+  if(d){const [x]=eImgs.splice(+d.dataset.del,1);if(x.file)URL.revokeObjectURL(x.url)}
+  if(c){const [x]=eImgs.splice(+c.dataset.cover,1);eImgs.unshift(x)}
+  drawThumbs()});
 $("eForm").addEventListener("submit",async e=>{e.preventDefault();const m=$("eMsg");
   const title=$("eTitle").value.trim(),link=$("eLink").value.trim();
   if(!title){m.textContent="제목을 입력해 주세요.";return}
@@ -999,10 +1008,7 @@ $("eForm").addEventListener("submit",async e=>{e.preventDefault();const m=$("eMs
   if(!ndb){m.textContent="지금은 저장할 수 없어요. 잠시 후 다시 시도해 주세요.";return}
   const btn=$("eSave");btn.disabled=true;m.style.color="#0a63b8";m.textContent="저장하는 중이에요...";
   try{
-    if(eFileBlob){if(!nassets)throw new Error("이미지를 올릴 권한이 없어요.");m.textContent="이미지를 올리는 중이에요...";const r=await nassets.upload(eFileBlob);eImg=r.id}
-    const old=editId?posts.find(x=>x.id===editId):null,now=Date.now();
-    const id=editId||("n"+now.toString(36)+Math.random().toString(36).slice(2,6));
-    await ndb.doc("notices/"+id).set({cat:$("eCat").value,title,sub:$("eSub").value.trim(),body:$("eBody").value,date:$("eDate").value||today(),link,pinned:$("ePin").checked,imgId:eImg||null,createdAt:old?.createdAt||now,updatedAt:now});
+    await NSTORE.save(editId,{cat:$("eCat").value,title,sub:$("eSub").value.trim(),body:$("eBody").value,date:$("eDate").value||today(),link,pinned:$("ePin").checked},eImgs,m);
     m.textContent="";closeM(ne);
   }catch(err){m.style.color="#c0331a";m.textContent="저장하지 못했어요: "+(err?.message||"다시 시도해 주세요.")}
   finally{btn.disabled=false}

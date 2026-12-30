@@ -23,7 +23,8 @@
 USO 소식 옆에 **새 글 쓰기**가 보이고, 글을 열면 **수정·삭제** 버튼이 나옵니다.
 
 ## 화면을 고친 뒤 반영하기
-Claude 아티팩트에서 고친 HTML을 받으면 `index.html`에 그냥 덮어쓰지 말고 아래처럼 변환합니다.
+`index.html`을 직접 고치지 말고 `tools/source.html`을 고친 뒤 아래를 실행합니다.
 ```
-python3 tools/build.py <아티팩트.html>
+python3 tools/build.py
 ```
+(source.html 은 Claude 아티팩트에서 시작했지만, 사진 여러 장 기능이 들어가면서 웹앱 전용이 되었어요.)

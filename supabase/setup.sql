@@ -29,6 +29,11 @@ create table if not exists public.notices (
 );
 alter table public.notices enable row level security;
 
+-- 사진 여러 장 (최대 10장, 첫 번째가 대표 사진)
+alter table public.notices add column if not exists img_paths text[] not null default '{}';
+alter table public.notices drop constraint if exists notices_img_paths_max;
+alter table public.notices add constraint notices_img_paths_max check (cardinality(img_paths) <= 10);
+
 -- 새 Supabase 프로젝트는 표 권한을 자동으로 주지 않아요. 아래 권한 + 정책(RLS)이 함께 있어야 동작해요.
 grant usage on schema public to anon, authenticated;
 grant select on public.notices to anon, authenticated;

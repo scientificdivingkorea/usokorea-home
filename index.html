@@ -1065,6 +1065,7 @@ startAuto();
   $("aLink").addEventListener("click",e=>{e.preventDefault();openLogin()});
   $("nOut").addEventListener("click",()=>sb.auth.signOut());
   if(location.hash==="#admin")openLogin();
+  addEventListener("hashchange",()=>{if(location.hash==="#admin")openLogin()});
   $("lForm").addEventListener("submit",async e=>{e.preventDefault();const m=$("lMsg"),b=$("lBtn");b.disabled=true;m.style.color="#0a63b8";m.textContent="로그인하는 중이에요...";
     const {error}=await sb.auth.signInWithPassword({email:$("lEmail").value.trim(),password:$("lPw").value});
     b.disabled=false;if(error){m.style.color="#c0331a";m.textContent="이메일 또는 비밀번호가 맞지 않아요.";return}

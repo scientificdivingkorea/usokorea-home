@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유에스오코리아 홈페이지</title>
+<meta name="claude:search" content="스쿠버다이빙 교육 센터 유에스오코리아(USO KOREA)의 학원형 홈페이지 시안입니다. SDI 스쿠버 체험부터 마스터 스쿠버 다이버, 스페셜티, TDI 나이트록스·감압절차·트라이믹스 같은 테크니컬 과정의 수강 조건과 교육 구성을 탭으로 확인하고 상담을 신청할 수 있습니다. 맨 위에 교육·투어·장비 소식을 넘겨 보는 공지 배너(관리자가 글 작성·수정), USO(미확인 수중 물체) 뜻과 슬로건을 담은 센터 소개, 깊은 바다색 배경에 수중 일러스트, 단계별 로드맵, 자주 묻는 질문, 하단 고정 상담 버튼이 있는 랜딩 페이지입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--sea:#0a63b8;--deep:#06315e;--abyss:#041d38;--coral:#ff5b3a;--purple:#3d2e88;--foam:#e6f4ff;
+--bg:#ffffff;--ink:#0c1b2b;--sub:#4b5d70;
+--card:#f2f8fd;--line:#d6e4f0;--tint:#e6f4ff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+@media(max-width:980px){body{padding-bottom:64px}}
+a{color:inherit}
+img,svg{max-width:100%}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:900;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4.4vw,44px)}
+h3{font-size:20px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.lead{color:var(--sub);font-size:17px;margin-top:12px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:700 16px/1 "Noto Sans KR",sans-serif;text-decoration:none;cursor:pointer}
+.btn.c{background:var(--coral);color:#fff}
+.btn.w{background:#fff;color:var(--deep)}
+.btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);color:var(--ink);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;height:64px;padding-inline:max(5vw,16px);max-width:none}
+.logo{font-weight:900;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--coral);color:#fff;font-size:13px}
+.logo span{font-weight:500;font-size:13px;color:var(--sub)}
+header nav{display:flex;gap:4px;margin-left:auto}
+header nav a{padding:10px 12px;text-decoration:none;font-weight:500;font-size:15px;border-radius:8px}
+header nav a:hover{background:var(--card);color:var(--sea)}
+.menu-btn{width:44px;height:44px;border:0;border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+@media(max-width:560px),(min-width:981px) and (max-width:1200px){.logo span{display:none}}
+@media(max-width:980px){header nav{display:none}.menu-btn{margin-left:auto}}
+
+/* side menu */
+#side{position:fixed;inset:0;z-index:40;display:none}
+#side.open{display:block}
+#side .dim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+#side aside{position:absolute;top:0;right:0;bottom:0;width:min(380px,92vw);background:var(--bg);overflow-y:auto;padding:20px 24px 40px}
+#side .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+#side .close{width:44px;height:44px;border:0;background:var(--card);color:var(--ink);border-radius:10px;font-size:22px;cursor:pointer}
+#side dl{margin:0}
+#side dt{font-weight:900;font-size:17px;margin-top:22px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+#side dd{margin:0}
+#side dd a{display:block;padding:10px 0;text-decoration:none;color:var(--sub);border-bottom:1px solid var(--line)}
+#side dd a:hover{color:var(--sea)}
+
+/* hero */
+.hero{position:relative;color:#fff;background:linear-gradient(180deg,#0b78c9 0%,#06315e 62%,#041d38 100%);overflow:hidden}
+.hero .art{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:end;min-height:min(92vh,760px);padding-block:56px 40px}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.16);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:500}
+.hero h1{font-size:clamp(38px,6.4vw,72px);margin-top:18px;line-height:1.05}
+.hero .sub{font-size:clamp(17px,2vw,21px);margin-top:16px;opacity:.92;max-width:30ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.open-card{background:#fff;color:var(--deep);border-radius:20px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.open-card small{color:#4b5d70;font-size:14px}
+.open-card strong{display:block;font-size:clamp(28px,3.4vw,38px);font-weight:900;margin-top:4px}
+.open-card ul{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid #d6e4f0;display:grid;gap:8px;font-size:15px}
+.open-card li{display:flex;justify-content:space-between;gap:12px}
+.open-card li span:last-child{font-weight:700}
+.open-card .note{font-size:13px;color:#6a7b8c;margin-top:12px}
+.feat{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.18);border-top:1px solid rgba(255,255,255,.18)}
+.feat div{background:#041d38;padding:22px 16px;display:flex;gap:12px;align-items:center}
+.feat svg{flex:none;width:36px;height:36px}
+.feat b{display:block;font-size:16px}
+.feat span{font-size:13px;opacity:.75}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:72px}.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* compare */
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:stretch;margin-top:40px}
+.cmp>div{border-radius:20px;padding:28px}
+.cmp .bad{background:var(--card)}
+.cmp .good{background:var(--sea);color:#fff}
+.cmp h3{margin-bottom:16px}
+.cmp ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.cmp li{display:flex;gap:10px;align-items:flex-start}
+.cmp li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--line)}
+.cmp .good li::before{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230a63b8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.cmp .arrow{display:grid;place-items:center;color:var(--coral)}
+@media(max-width:760px){.cmp{grid-template-columns:minmax(0,1fr)}.cmp .arrow{transform:rotate(90deg)}}
+
+/* system tabs */
+.sys{background:var(--tint)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.tabs button{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Noto Sans KR",sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.syspanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:20px;background:var(--bg);border-radius:24px;padding:clamp(20px,3vw,36px)}
+.syspanel .k{color:var(--coral);font-weight:700}
+.syspanel strong{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:900;margin-top:6px;line-height:1.25}
+.syspanel ol{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:s}
+.syspanel li{counter-increment:s;display:flex;gap:14px;align-items:center;background:var(--card);border-radius:14px;padding:14px 16px}
+.syspanel li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+@media(max-width:760px){.syspanel{grid-template-columns:minmax(0,1fr)}}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:40px;position:relative}
+.road::before{content:"";position:absolute;left:8%;right:8%;top:27px;height:4px;background:linear-gradient(90deg,#7cc6ff,var(--sea),var(--deep))}
+.road a{position:relative;text-decoration:none;text-align:center;padding:0 6px}
+.road i{display:grid;place-items:center;margin:0 auto 12px;width:58px;height:58px;border-radius:50%;background:var(--bg);border:4px solid var(--sea);font-style:normal;font-weight:900;color:var(--sea);font-size:15px}
+.road a:last-child i{background:var(--coral);border-color:var(--coral);color:#fff}
+.road b{display:block;font-size:16px}
+.road span{display:block;font-size:13px;color:var(--sub);margin-top:4px}
+.road a:hover b{color:var(--sea)}
+@media(max-width:760px){.road{grid-template-columns:minmax(0,1fr);gap:14px}.road::before{left:27px;right:auto;top:10px;bottom:10px;width:4px;height:auto;background:linear-gradient(180deg,#7cc6ff,var(--sea),var(--deep))}.road a{display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:16px;text-align:left;align-items:center}.road i{margin:0;grid-row:span 2}}
+.road-note{margin-top:28px;font-size:14px;color:var(--sub)}
+
+/* courses */
+.courses{background:var(--deep);color:#fff}
+.courses .lead{color:#b9d3ea}
+.cat{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.cat button{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:700 16px "Noto Sans KR",sans-serif;cursor:pointer}
+.cat button[aria-selected=true]{background:#fff;color:var(--deep);border-color:#fff}
+.cbox{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;margin-top:20px}
+#clist{display:flex;flex-direction:column;gap:6px;max-height:640px;overflow-y:auto;padding-right:4px}
+#clist button{text-align:left;min-height:52px;padding:12px 16px;border-radius:14px;border:0;background:rgba(255,255,255,.08);color:#fff;font:500 16px "Noto Sans KR",sans-serif;cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+#clist button small{opacity:.65;font-size:13px}
+#clist button[aria-selected=true]{background:var(--coral);font-weight:700}
+#clist button[aria-selected=true] small{opacity:.9}
+.req{display:inline-block;background:#ffe14d;color:#2a1f00;font-size:12px;font-weight:900;padding:2px 8px;border-radius:6px;margin-right:8px;vertical-align:2px;line-height:1.5}
+.req.big{font-size:14px;padding:3px 10px;vertical-align:6px}
+#clist button.isreq{box-shadow:inset 0 0 0 2px #ffe14d}
+.reqnote{font-size:16px;color:#fff;margin:16px 0 0;background:rgba(255,225,77,.14);border:1px solid rgba(255,225,77,.5);border-radius:14px;padding:12px 16px}
+.reqnote[hidden]{display:none}
+#clist button{flex:none}
+.reqline{margin-top:8px;font-weight:700;color:#b06a00}
+#cdetail{background:#fff;color:#0c1b2b;border-radius:24px;padding:clamp(20px,3vw,36px)}
+#cdetail .en{color:var(--sea);font-weight:700;font-size:14px}
+#cdetail h3{font-size:clamp(26px,3vw,34px);margin-top:4px}
+#cdetail .desc{margin-top:12px;color:var(--sub);max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.facts div{background:var(--card);border-radius:14px;padding:14px 16px}
+.facts small{display:block;color:var(--sub);font-size:13px}
+.facts b{display:block;font-size:20px;font-weight:900;margin-top:2px;line-height:1.3}
+.ctable{width:100%;border-collapse:collapse;margin-top:22px;font-size:15px}
+.ctable th{text-align:left;width:9em;vertical-align:top;padding:12px 12px 12px 0;border-top:1px solid var(--line);color:var(--sub);font-weight:500}
+.ctable td{padding:12px 0;border-top:1px solid var(--line)}
+.ctable ul{margin:0;padding-left:18px}
+.cdo{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cdo .btn.o{color:var(--sea);box-shadow:inset 0 0 0 2px var(--sea)}
+@media(max-width:860px){.cbox{grid-template-columns:minmax(0,1fr)}#clist{flex-direction:row;overflow-x:auto;max-height:none;scroll-snap-type:x mandatory;padding-bottom:6px}#clist button{flex:none;scroll-snap-align:start}.facts{gap:6px}.facts div{padding:12px}.facts b{font-size:17px}}
+@media(max-width:480px){.ctable th{width:6.5em}}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.nums div{border-top:4px solid var(--sea);padding-top:16px}
+.nums div:first-child{border-color:var(--coral)}
+.nums strong{display:block;font-size:clamp(40px,5.4vw,64px);font-weight:900;line-height:1;color:var(--sea)}
+.nums div:first-child strong{color:var(--coral)}
+.nums strong em{font-style:normal;font-size:.4em;margin-left:4px}
+.nums b{display:block;margin-top:10px}
+.nums span{display:block;font-size:14px;color:var(--sub)}
+.src{font-size:13px;color:var(--sub);margin-top:24px}
+@media(max-width:760px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* reviews placeholder */
+.rev{background:var(--tint)}
+.revbox{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:32px;align-items:center}
+.revempty{border:2px dashed var(--line);border-radius:24px;padding:32px;text-align:center;color:var(--sub);background:var(--bg)}
+.revempty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+@media(max-width:760px){.revbox{grid-template-columns:minmax(0,1fr)}}
+
+/* faq */
+.faq{margin-top:32px;border-top:2px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:700;font-size:17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";color:var(--coral);font-weight:900;margin-right:12px}
+.faq summary::after{content:"+";position:absolute;right:4px;top:16px;font-size:26px;font-weight:400;color:var(--sub)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 0 22px 28px;color:var(--sub)}
+
+/* contact */
+.contact{background:var(--sea);color:#fff}
+.cform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:start}
+form{background:#fff;color:#0c1b2b;border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form label{display:grid;gap:6px;font-size:14px;font-weight:700}
+form .full{grid-column:1/-1}
+form input,form select,form textarea{font:16px "Noto Sans KR",sans-serif;padding:12px 14px;border:1px solid #c7d6e4;border-radius:12px;background:#fff;color:#0c1b2b;min-height:48px;width:100%}
+form textarea{min-height:96px;resize:vertical}
+form .agree{display:flex;gap:10px;align-items:center;font-weight:500}
+form .agree input{width:22px;min-height:22px;height:22px}
+#formMsg{grid-column:1/-1;font-size:14px;color:#0a63b8;min-height:1.4em}
+@media(max-width:860px){.cform{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
+
+/* footer */
+footer{background:var(--abyss);color:#b9cde0;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:24px}
+footer b{color:#fff;display:block;margin-bottom:8px;font-size:15px}
+footer .blank{display:inline-block;min-width:9em;border-bottom:1px solid #4d6a86;color:#7f98b0}
+footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px;padding-top:20px;border-top:1px solid #16375a;grid-column:1/-1}
+footer .links a{text-decoration:none}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* sticky bottom bar */
+@media(min-width:981px){.bar{display:none!important}}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--abyss);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;color:#fff;text-decoration:none;font-weight:700;background:var(--deep)}
+.bar a:last-child{background:var(--coral)}
+.bar svg{width:20px;height:20px}
+
+.bub{animation:rise 9s linear infinite}
+@keyframes rise{from{transform:translateY(0);opacity:0}10%{opacity:.8}to{transform:translateY(-700px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bub{animation:none}html{scroll-behavior:auto}}
+.sample{font-size:13px;color:var(--sub);margin-top:14px}
+/* notice board */
+.nhead{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:16px}
+.nh{font-size:clamp(24px,3vw,32px)}
+.ntabs{display:flex;flex-wrap:wrap;gap:6px}
+.ntabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:700 15px "Noto Sans KR",sans-serif;cursor:pointer}
+.ntabs button[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.nadmin{margin-left:auto}
+.nstage{position:relative}
+button.ntitle{width:100%;font-family:inherit;cursor:pointer;text-align:left}
+.nempty{flex:0 0 100%;aspect-ratio:16/7;min-height:260px;border-radius:28px;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--sub);padding:24px}
+.nempty b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
+@media(max-width:759px){.nempty{aspect-ratio:auto;min-height:220px}.nhead .ntabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}.nhead .ntabs button{flex:none}.nadmin{margin-left:0}}
+.ncard{border:0;padding:0;font:inherit;text-align:left;cursor:pointer}
+.ncard .pin{position:absolute;top:18px;left:18px;background:#ffe14d;color:#2a1f00;font-weight:900;font-size:13px;padding:4px 10px;border-radius:8px}
+.modal{position:fixed;inset:0;z-index:50;display:none;background:rgba(2,14,28,.72);padding:24px 16px;overflow-y:auto}
+.modal.open{display:grid;place-items:start center}
+.mbox{position:relative;background:#fff;color:#0c1b2b;border-radius:24px;padding:clamp(22px,4vw,36px);width:min(720px,100%);margin-top:4vh}
+.mbox.wide{width:min(960px,100%)}.mbox.small{width:min(420px,100%)}
+.mbox h3{font-size:clamp(22px,3vw,30px);padding-right:44px}
+.mbox .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:var(--card);color:var(--ink);font-size:24px;cursor:pointer}
+.vmeta{color:var(--sub);font-size:14px;margin-bottom:8px}
+.vmeta b{color:var(--coral)}
+#vImg{display:block;width:100%;border-radius:16px;margin-top:18px}
+#vImg[hidden]{display:none}
+.vbody{margin-top:18px;white-space:pre-wrap;line-height:1.75}
+#vLinkWrap{margin-top:20px}
+.vadmin{display:flex;gap:8px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.btn.o2{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.danger{color:#c0331a}
+.nlist{list-style:none;margin:18px 0 0;padding:0;border-top:2px solid var(--ink)}
+.nlist li{border-bottom:1px solid var(--line)}
+.nlist button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;min-height:56px;padding:12px 4px;background:none;border:0;font:16px "Noto Sans KR",sans-serif;color:var(--ink);text-align:left;cursor:pointer}
+.nlist button:hover b{color:var(--sea)}
+.nlist .c{font-size:13px;font-weight:700;color:#fff;background:var(--sea);border-radius:6px;padding:2px 8px}
+.nlist .d{font-size:14px;color:var(--sub)}
+.nlist .none{padding:28px 4px;color:var(--sub)}
+.egrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.egrid label,.eimg{display:grid;gap:6px;font-size:14px;font-weight:700}
+.egrid .full{grid-column:1/-1}
+.egrid input,.egrid select,.egrid textarea{font:16px "Noto Sans KR",sans-serif;padding:12px 14px;border:1px solid #c7d6e4;border-radius:12px;background:#fff;color:#0c1b2b;min-height:48px;width:100%}
+.egrid .chk{display:flex;align-items:center;gap:10px;font-weight:500}
+.egrid .chk input{width:22px;min-height:22px;height:22px}
+.eimgrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#ePrev{width:96px;height:120px;object-fit:cover;border-radius:12px}
+#ePrev[hidden]{display:none}
+.file input{position:absolute;width:1px;height:1px;opacity:0}
+.file{position:relative}
+.emsg{min-height:1.4em;margin-top:12px;font-size:14px;color:#c0331a}
+.eact{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+@media(max-width:480px){.egrid{grid-template-columns:minmax(0,1fr)}}
+/* about */
+.about .top{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.about .top img{width:100%;max-width:320px;justify-self:center}
+.about .meaning{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:18px;font-weight:700;color:var(--purple)}
+.about .meaning span b{font-size:1.3em}
+.slogan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+.slogan div{border-radius:24px;padding:28px;background:var(--card)}
+.slogan div:nth-child(2){background:var(--purple);color:#fff}
+.slogan div:nth-child(2) p{color:#e4e0ff}
+.slogan strong{display:block;font-size:clamp(30px,3.6vw,42px);font-weight:900;line-height:1.1}
+.slogan p{margin-top:10px;color:var(--sub)}
+.mission{margin-top:16px;border-radius:24px;padding:clamp(24px,4vw,44px);background:var(--sea);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.mission h3{font-size:clamp(24px,3vw,34px);line-height:1.3}
+.mission p{margin-top:10px;color:#d9ecfb;max-width:60ch}
+.mission svg{width:140px;height:auto}
+.trust{margin-top:56px}
+.trust h3{font-size:clamp(24px,3vw,32px)}
+.creds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.creds article{border:1px solid var(--line);border-radius:24px;padding:26px;display:grid;align-content:start;gap:10px}
+.creds .badge{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-weight:900;color:#fff;font-size:17px}
+.creds h4{margin:6px 0 0;font-size:20px;font-weight:900}
+.creds p{color:var(--sub)}
+.creds ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.creds li{background:var(--card);border-radius:12px;padding:10px 14px;font-size:15px;color:var(--sub)}
+.creds li b{color:var(--ink)}
+@media(max-width:860px){.about .top{grid-template-columns:minmax(0,1fr)}.about .top img{max-width:200px}.slogan,.creds{grid-template-columns:minmax(0,1fr)}.mission{grid-template-columns:minmax(0,1fr)}.mission svg{display:none}}
+
+/* card news */
+.news{background:#fff;padding:84px max(5vw,16px) 28px;color:var(--ink)}
+
+.ntrack{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:28px;outline:none}
+.ntrack::-webkit-scrollbar{display:none}
+.ntrack:focus-visible{outline:3px solid var(--coral);outline-offset:4px}
+.ncard{position:relative;flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/5;max-height:72vh;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,var(--a),var(--b));text-decoration:none;color:#fff;display:block}
+.ncard>img,.ncard>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ntxt{position:absolute;left:0;right:0;bottom:0;padding:28px 24px;background:linear-gradient(0deg,rgba(2,18,36,.72),rgba(2,18,36,0))}
+.ntag{display:inline-block;background:var(--coral);padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.ntxt h3{font-size:clamp(26px,3.2vw,36px);margin-top:12px;line-height:1.2}
+.ntxt p{margin-top:8px;opacity:.88}
+.nplay{position:absolute;left:50%;top:42%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(4,29,56,.85);display:grid;place-items:center}
+.nctl{position:absolute;top:18px;right:18px;z-index:2;display:flex;align-items:center;gap:4px;background:rgba(4,29,56,.55);border-radius:999px;padding:4px 4px 4px 16px;font-weight:500;color:#fff}
+.nctl b{font-weight:700}
+.nctl button,.narrow{width:44px;height:44px;border-radius:50%;border:0;background:rgba(4,29,56,.8);color:#fff;font-size:24px;cursor:pointer;display:grid;place-items:center}
+.narrow{position:absolute;top:calc(50% - 22px);z-index:2;background:#fff;color:var(--deep);box-shadow:0 4px 14px rgba(4,29,56,.25)}
+.narrow.p{left:-10px}.narrow.n{right:-10px}
+.ntitle{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px;background:#fff;color:#0c1b2b;border:1px solid var(--line);box-shadow:0 6px 20px rgba(4,29,56,.08);border-radius:20px;padding:20px 24px;text-decoration:none;font-weight:900;font-size:clamp(18px,2.2vw,22px)}
+.ntitle svg{flex:none}
+.news .sample{color:var(--sub)}
+@media(min-width:760px){.ncard{aspect-ratio:16/7;max-height:560px}.ntxt{padding:40px 48px}}
+@media(max-width:759px){.narrow{display:none}}
+.fab{position:fixed;right:16px;bottom:24px;z-index:16;display:grid;gap:10px}
+.fab a{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:700;font-size:15px;line-height:1.25;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.fab a:first-child{background:var(--coral);color:#fff}
+.fab a:last-child{background:#fff;color:#0c1b2b}
+@media(max-width:980px){.fab{bottom:80px}.fab a{width:64px;height:64px;font-size:14px}}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="logo.png" alt="" width="40" height="40">유에스오코리아 <span>SDI·TDI 다이빙 교육센터</span></a>
+    <nav aria-label="주요 메뉴">
+      <a href="#news">USO 소식</a>
+      <a href="#about">USO 소개</a>
+      <a href="#system">교육시스템</a>
+      <a href="#courses">교육과정</a>
+      <a href="#results">교육 성과</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="#contact">상담 신청</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="전체 메뉴 열기" aria-controls="side" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<div id="side" aria-hidden="true">
+  <div class="dim" data-close></div>
+  <aside role="dialog" aria-label="전체 메뉴">
+    <div class="top"><a class="logo" href="#top" data-close style="color:var(--ink)"><img src="logo.png" alt="" width="40" height="40">유에스오코리아</a><button class="close" data-close aria-label="메뉴 닫기">×</button></div>
+    <dl id="sideList"></dl>
+  </aside>
+</div>
+
+<main id="top">
+
+<section class="news" id="news" aria-labelledby="newsTitle">
+  <div class="wrap">
+    <div class="nhead">
+      <h2 id="newsTitle" class="nh">USO 소식</h2>
+      <div class="ntabs" role="tablist" id="ntabs"></div>
+      <button class="btn c nadmin" id="nNew" hidden>새 글 쓰기</button>
+    </div>
+    <div class="nstage">
+      <div class="ntrack" id="ntrack" tabindex="0" aria-roledescription="carousel" aria-label="소식 카드"></div>
+      <div class="nctl"><span id="ncount" aria-live="polite"></span><button id="nall" aria-label="소식 전체 목록 보기">+</button></div>
+      <button class="narrow p" id="nprev" aria-label="이전 소식">‹</button>
+      <button class="narrow n" id="nnext" aria-label="다음 소식">›</button>
+    </div>
+    <button class="ntitle" id="ntitle" type="button"><span id="ntitleText"></span><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 14h20M17 7l7 7-7 7"/></svg></button>
+  </div>
+</section>
+
+<div class="modal" id="nmodal" role="dialog" aria-modal="true" aria-label="소식 전체 목록">
+  <div class="mbox wide"><button class="x" data-mclose aria-label="닫기">×</button>
+    <h3>USO 소식 전체</h3>
+    <div class="ntabs" id="ntabs2" role="tablist"></div>
+    <ul class="nlist" id="nlist"></ul>
+  </div>
+</div>
+
+<div class="modal" id="nview" role="dialog" aria-modal="true" aria-labelledby="vTitle">
+  <div class="mbox"><button class="x" data-mclose aria-label="닫기">×</button>
+    <p class="vmeta" id="vMeta"></p>
+    <h3 id="vTitle"></h3>
+    <img id="vImg" alt="" hidden>
+    <div class="vbody" id="vBody"></div>
+    <p id="vLinkWrap" hidden><a class="btn c" id="vLink" rel="noopener">자세히 보기 ↗</a></p>
+    <div class="vadmin" id="vAdmin" hidden><button class="btn o2" id="vEdit">수정</button><button class="btn o2 danger" id="vDel">삭제</button></div>
+  </div>
+</div>
+
+<div class="modal" id="nedit" role="dialog" aria-modal="true" aria-labelledby="eHead">
+  <form class="mbox" id="eForm" novalidate><button class="x" type="button" data-mclose aria-label="닫기">×</button>
+    <h3 id="eHead">새 글 쓰기</h3>
+    <div class="egrid">
+      <label>분류<select id="eCat"></select></label>
+      <label>게시일<input id="eDate" type="date"></label>
+      <label class="full">제목<input id="eTitle" maxlength="60" required placeholder="예) 2월 오픈워터 주말반 모집"></label>
+      <label class="full">한 줄 요약 (카드에 보여요)<input id="eSub" maxlength="80" placeholder="예) 2월 6일(토) 개강 · 정원 8명"></label>
+      <label class="full">본문<textarea id="eBody" rows="8" placeholder="일정, 장소, 비용, 신청 방법 등을 적어주세요"></textarea></label>
+      <div class="full eimg">
+        <span class="lab">대표 이미지 (선택, 세로형 4:5 추천)</span>
+        <div class="eimgrow"><img id="ePrev" alt="" hidden><label class="btn o2 file">이미지 선택<input id="eFile" type="file" accept="image/*"></label><button class="btn o2" type="button" id="eImgDel" hidden>이미지 빼기</button></div>
+      </div>
+      <label class="full">연결 링크 (선택, https:// 로 시작)<input id="eLink" type="url" placeholder="예) 네이버 블로그 글 주소"></label>
+      <label class="full chk"><input type="checkbox" id="ePin">맨 앞에 고정</label>
+    </div>
+    <p class="emsg" id="eMsg" role="status"></p>
+    <div class="eact"><button class="btn o2" type="button" data-mclose>취소</button><button class="btn c" type="submit" id="eSave">저장</button></div>
+  </form>
+</div>
+
+<div class="modal" id="nconfirm" role="alertdialog" aria-modal="true" aria-labelledby="cText">
+  <div class="mbox small"><p id="cText">이 글을 삭제할까요? 되돌릴 수 없어요.</p><div class="eact"><button class="btn o2" data-mclose>취소</button><button class="btn c" id="cYes">삭제</button></div></div>
+</div>
+
+
+
+<section class="hero" aria-labelledby="heroTitle">
+  <svg class="art" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="reef" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b4f86"/><stop offset="1" stop-color="#041d38"/></linearGradient>
+      <linearGradient id="tank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd2c6"/><stop offset="1" stop-color="#ff5b3a"/></linearGradient>
+    </defs>
+    <path d="M0 0h1440v26c-120 14-240-12-360 0s-240 18-360 4-240-14-360 0S120 40 0 26z" fill="#9fd8ff" opacity=".35"/>
+    <g fill="url(#ray)">
+      <path d="M880 0h70L760 800H600z"/><path d="M1020 0h44L980 800H860z"/><path d="M1160 0h90l140 800h-220z"/><path d="M700 0h40L420 800H330z" opacity=".6"/>
+    </g>
+    <g fill="#0a3f72" opacity=".55">
+      <ellipse cx="1120" cy="300" rx="30" ry="10"/><path d="M1150 300l18-10v20z"/>
+      <ellipse cx="1180" cy="330" rx="24" ry="8"/><path d="M1204 330l14-8v16z"/>
+      <ellipse cx="1090" cy="345" rx="22" ry="7"/><path d="M1112 345l13-8v16z"/>
+      <ellipse cx="1150" cy="370" rx="26" ry="8"/><path d="M1176 370l15-9v18z"/>
+    </g>
+    <!-- diver -->
+    <g transform="translate(980 430) rotate(-8)">
+      <ellipse cx="40" cy="120" rx="230" ry="16" fill="#031428" opacity=".35"/>
+      <path d="M-170 10c-30-20-70-18-100-6 30 4 60 18 92 30z" fill="#ff5b3a"/>
+      <path d="M-166 30c-34-8-72 4-98 22 30-2 62 2 94-6z" fill="#e2452a"/>
+      <path d="M-160 18c40-6 90-10 130-14l6 30c-44 6-92 10-132 10z" fill="#0c2f55"/>
+      <path d="M-30 0c50-14 110-16 160-8 22 4 34 22 26 40-48 16-118 18-180 6z" fill="#123d6b"/>
+      <path d="M-30 0c50-14 110-16 160-8 10 2 18 6 22 12-60-6-120-4-182 10z" fill="#3a78b4"/>
+      <rect x="-10" y="-34" width="150" height="34" rx="17" fill="url(#tank)"/>
+      <rect x="-10" y="-34" width="150" height="10" rx="5" fill="#fff" opacity=".35"/>
+      <rect x="138" y="-28" width="16" height="22" rx="4" fill="#c9d6e2"/>
+      <circle cx="186" cy="10" r="28" fill="#123d6b"/>
+      <path d="M176 -4h40c6 0 10 6 8 12l-6 14c-2 4-6 6-10 6h-30z" fill="#0b1b2e"/>
+      <path d="M184 0h30l-4 10h-26z" fill="#7cd1ff" opacity=".8"/>
+      <path d="M150 34c20 10 40 20 70 20" stroke="#123d6b" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <circle cx="226" cy="56" r="10" fill="#f2c9a8"/>
+      <rect x="216" y="44" width="34" height="24" rx="6" fill="#ffe14d"/>
+      <path d="M250 50l70-14v40l-70-10z" fill="#fff" opacity=".22"/>
+    </g>
+    <g fill="#d8f0ff">
+      <circle class="bub" cx="1205" cy="410" r="7" style="animation-delay:0s"/>
+      <circle class="bub" cx="1216" cy="440" r="4" style="animation-delay:1.5s"/>
+      <circle class="bub" cx="1196" cy="450" r="5" style="animation-delay:3s"/>
+      <circle class="bub" cx="1210" cy="470" r="3" style="animation-delay:4.5s"/>
+      <circle class="bub" cx="1200" cy="420" r="6" style="animation-delay:6s"/>
+    </g>
+    <path d="M0 640c90-40 160-30 230 10 60-60 140-80 220-40 80-30 160-10 220 40 100-50 220-60 320-10 90-40 190-50 280 0 70-20 120-10 170 20V800H0z" fill="url(#reef)"/>
+    <g fill="#ff7a5c"><path d="M180 650c-6-40 10-70 4-100M184 610c14-20 30-26 40-50M182 590c-16-10-24-30-30-50" stroke="#ff7a5c" stroke-width="8" stroke-linecap="round" fill="none"/></g>
+    <g stroke="#2fb3a1" stroke-width="10" stroke-linecap="round" fill="none" opacity=".8"><path d="M1300 700c-10-50 20-80 0-140M1330 700c10-40-10-70 10-110"/></g>
+    <path d="M0 720c200-30 420-20 640 0s480 20 800-10V800H0z" fill="#041d38"/>
+  </svg>
+  <div class="wrap band in">
+    <div>
+      <span class="tag">SDI · TDI 국제 다이빙 교육 과정</span>
+      <h1 id="heroTitle">바다를 배우는<br>가장 확실한 순서</h1>
+      <p class="sub">체험 다이빙부터 트라이믹스까지, SDI·TDI 규정에 맞춘 단계별 정규 교육</p>
+      <div class="cta">
+        <a class="btn c" href="#courses">과정별 모집요강 확인</a>
+        <a class="btn o" href="#contact">무료 상담 신청</a>
+      </div>
+    </div>
+    <div class="open-card">
+      <small>다음 정규 개강</small>
+      <strong>1월 9일(토)</strong>
+      <ul>
+        <li><span>오픈 워터 스쿠버 다이버</span><span>주말반</span></li>
+        <li><span>스쿠버 체험 프로그램</span><span>매주 토·일</span></li>
+        <li><span>어드밴스드 어드벤처 다이버</span><span>1월 23일</span></li>
+      </ul>
+      <p class="note">예시 일정입니다. 실제 개강일로 바꿔 주세요.</p>
+    </div>
+  </div>
+  <div class="feat">
+    <div><svg viewBox="0 0 36 36" fill="none" stroke="#7cd1ff" stroke-width="2.4"><circle cx="13" cy="12" r="5"/><circle cx="25" cy="14" r="4"/><path d="M4 30c1-6 5-9 9-9s8 3 9 9M21 29c1-5 3-7 6-7s5 2 6 7"/></svg><p><b>소수 정예</b><span>SDI 인원 기준 준수</span></p></div>
+    <div><svg viewBox="0 0 36 36" fill="none" stroke="#7cd1ff" stroke-width="2.4"><path d="M18 4l12 5v8c0 8-5 13-12 15C11 30 6 25 6 17V9z"/><path d="M12 18l4 4 8-8"/></svg><p><b>안전 우선</b><span>단계별 수심 제한</span></p></div>
+    <div><svg viewBox="0 0 36 36" fill="none" stroke="#7cd1ff" stroke-width="2.4"><rect x="5" y="8" width="26" height="20" rx="3"/><circle cx="14" cy="17" r="4"/><path d="M21 15h6M21 20h6M9 24h10"/></svg><p><b>국제 자격증</b><span>SDI 인증서 발급</span></p></div>
+    <div><svg viewBox="0 0 36 36" fill="none" stroke="#7cd1ff" stroke-width="2.4"><path d="M5 28l8-9 6 5 12-14"/><path d="M24 10h7v7"/></svg><p><b>사후 관리</b><span>다음 단계까지 함께</span></p></div>
+  </div>
+</section>
+
+<section class="band about" id="about" aria-labelledby="aboutTitle">
+  <div class="wrap">
+    <div class="top">
+      <img src="logo.png" alt="USO KOREA 로고: Unidentified Submerged Object">
+      <div>
+        <h2 id="aboutTitle">USO KOREA는<br>'미확인 수중 물체'예요</h2>
+        <p class="meaning"><span><b>U</b>nidentified</span><span><b>S</b>ubmerged</span><span><b>O</b>bject</span></p>
+        <p class="lead">물속에서 정체를 알 수 없는 무언가가 나타났다면, 그건 바로 USO 다이버예요. 유에스오코리아는 바닷속 어디에서든 자연스럽게 헤엄치는 다이버를 길러내는 스쿠버다이빙 교육센터입니다.</p>
+      </div>
+    </div>
+
+    <div class="slogan">
+      <div><strong>쉽고</strong><p>어려운 이론은 그림과 실습으로 풀어서, 처음 물에 들어가는 분도 차근차근 따라올 수 있게 가르쳐요.</p></div>
+      <div><strong>재밌고</strong><p>배우는 시간 자체가 즐거워야 다이빙을 오래 해요. 수업도, 바다도, 함께하는 사람도 즐겁게.</p></div>
+      <div><strong>자신있게</strong><p>강사가 없어도 스스로 판단하고 대처할 수 있을 때까지, 기술이 몸에 밸 때까지 연습해요.</p></div>
+    </div>
+
+    <div class="mission">
+      <div>
+        <h3>전 세계 어느 바다든,<br>버디와 함께 안전하고 재밌게</h3>
+        <p>유에스오코리아의 목표는 수료증이 아니라 '혼자서도 잘하는 다이버'예요. 교육이 끝난 뒤 강사 없이 버디와 함께 세계 어느 바다에 가더라도 스스로 계획하고, 안전하게 다이빙하고, 즐겁게 돌아올 수 있는 다이버로 양성합니다.</p>
+      </div>
+      <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><ellipse cx="70" cy="70" rx="26" ry="62" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><path d="M10 50h120M10 90h120" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><circle cx="96" cy="44" r="9" fill="#ff5b3a"/><circle cx="44" cy="96" r="9" fill="#ff5b3a"/></svg>
+    </div>
+
+    <div class="trust">
+      <h3>믿고 배울 수 있는 이유</h3>
+      <div class="creds">
+        <article>
+          <span class="badge" style="background:#0a63b8">SDI</span>
+          <h4>SDI 수상</h4>
+          <p>세계적인 다이빙 교육단체 SDI(Scuba Diving International)에게서 받은 상이에요.</p>
+          <ul><li><b>수상명</b> · 연도 입력 예정</li></ul>
+        </article>
+        <article>
+          <span class="badge" style="background:#1b2f5c">TDI</span>
+          <h4>TDI 수상</h4>
+          <p>테크니컬 다이빙 교육단체 TDI(Technical Diving International)에게서 받은 상이에요.</p>
+          <ul><li><b>수상명</b> · 연도 입력 예정</li></ul>
+        </article>
+        <article>
+          <span class="badge" style="background:#ff5b3a">UDT</span>
+          <h4>UDT 기술잠수 강사 활동</h4>
+          <p>UDT 기술잠수 강사로 활동한 경험을 레크리에이션 다이빙 수업에도 그대로 담았어요.</p>
+          <ul><li><b>활동 기간·내용</b> 입력 예정</li></ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why" aria-labelledby="whyTitle">
+  <div class="wrap">
+    <h2 id="whyTitle">다이빙, 왜 제대로 배워야 할까요?</h2>
+    <p class="lead">물속은 실수가 바로 위험이 되는 곳입니다. 유에스오코리아는 SDI가 정한 순서와 기준을 그대로 지켜 가르칩니다.</p>
+    <div class="cmp">
+      <div class="bad">
+        <h3>혼자 또는 대충 배우면</h3>
+        <ul>
+          <li>부력 조절이 몸에 익지 않아 상승·하강이 불안해요</li>
+          <li>자기 등급보다 깊이 들어가는 일이 생겨요</li>
+          <li>장비 문제나 버디 사고에 대처할 줄 몰라요</li>
+          <li>다음에 무엇을 배워야 할지 알 수 없어요</li>
+        </ul>
+      </div>
+      <div class="arrow" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M10 24h28M28 14l10 10-10 10"/></svg></div>
+      <div class="good">
+        <h3>유에스오코리아 솔루션</h3>
+        <ul>
+          <li>수영장·제한수역에서 기술을 익힌 뒤 바다로 나가요</li>
+          <li>과정마다 SDI 최대 수심과 연령 기준을 지켜요</li>
+          <li>구조 다이버 과정으로 응급 상황 대처까지 배워요</li>
+          <li>체험부터 마스터까지 로드맵으로 안내해요</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sys" id="system" aria-labelledby="sysTitle">
+  <div class="wrap">
+    <h2 id="sysTitle">유에스오코리아 교육 시스템</h2>
+    <p class="lead">이론, 수영장, 바다. 세 단계를 거쳐 혼자서도 안전하게 다이빙할 수 있는 다이버가 됩니다.</p>
+    <div class="tabs" role="tablist" id="sysTabs"></div>
+    <div class="syspanel" id="sysPanel" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="band" id="roadmap" aria-labelledby="roadTitle">
+  <div class="wrap">
+    <h2 id="roadTitle">입문부터 마스터까지, 한눈에 보는 로드맵</h2>
+    <p class="lead">단계를 누르면 해당 과정의 모집요강으로 이동해요.</p>
+    <div class="road" id="road"></div>
+    <h3 style="margin-top:48px">테크니컬 다이빙 (TDI)</h3><div class="road" id="road2"></div>
+    <p class="road-note">스페셜티 과정은 오픈워터 다이버 취득 후 언제든 수강할 수 있어요. 스페셜티 4개와 다이빙 로그 25회를 채우면 어드밴스드 다이버, 여기에 구조 다이버와 로그 50회를 채우면 마스터 스쿠버 다이버를 신청할 수 있어요. 테크니컬 과정은 대부분 다이빙 로그 25회(익스텐디드 레인지·트라이믹스는 100회) 이상부터 시작해요.</p>
+  </div>
+</section>
+
+<section class="band courses" id="courses" aria-labelledby="crsTitle">
+  <div class="wrap">
+    <h2 id="crsTitle">과정별 모집 정보를 확인해 보세요</h2>
+    <p class="lead">SDI 16개, TDI 테크니컬 8개 과정의 수강 조건과 교육 구성을 각 단체의 규정과 절차(v0126) 기준으로 정리했어요.</p>
+    <div class="cat" role="tablist" id="cat"></div>
+    <p class="reqnote" id="reqnote" hidden><span class="req">필수</span>딥 다이버, 수중 길찾기 다이버, 야간/불량시야 다이버는 유에스오코리아에서 반드시 이수하는 필수 스페셜티예요.</p>
+    <div class="cbox">
+      <div id="clist" role="tablist" aria-label="과정 목록"></div>
+      <article id="cdetail" role="tabpanel" aria-live="polite"></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="results" aria-labelledby="numTitle">
+  <div class="wrap">
+    <h2 id="numTitle">숫자로 보는 SDI 교육 기준</h2>
+    <p class="lead">유에스오코리아의 모든 과정은 아래 기준 이상으로 운영됩니다.</p>
+    <div class="nums">
+      <div><strong>4<em>회</em></strong><b>오픈워터 개방수역 다이빙</b><span>15분 이상씩, 총 80분 이상</span></div>
+      <div><strong>18<em>m</em></strong><b>오픈워터 수료 후 최대 수심</b><span>딥 다이버 과정 수료 시 최대 40m</span></div>
+      <div><strong>25<em>회</em></strong><b>어드밴스드 다이버 로그</b><span>스페셜티 4개 과정과 함께</span></div>
+      <div><strong>50<em>회</em></strong><b>마스터 스쿠버 다이버 로그</b><span>스페셜티 4개, 구조 다이버와 함께</span></div>
+    </div>
+    <p class="src">출처: SDI 규정과 절차 v0126. 교육생 수, 자격증 발급 수 같은 유에스오코리아의 실적이 정리되면 이 자리를 실적으로 바꿀 수 있어요.</p>
+  </div>
+</section>
+
+<section class="band rev" id="reviews" aria-labelledby="revTitle">
+  <div class="wrap">
+    <h2 id="revTitle">수강 후기와 수중 영상</h2>
+    <div class="revbox">
+      <div class="revempty"><b>실제 수강 후기를 넣을 자리예요</b>교육생 동의를 받은 후기와 사진이 모이면 이곳에 카드로 보여드려요.</div>
+      <div>
+        <p class="lead" style="margin-top:0">유에스오코리아의 '미확인 수중 물체' 시리즈와 교육 현장 영상은 인스타그램에서 볼 수 있어요.</p>
+        <p style="margin-top:20px"><a class="btn c" href="https://www.instagram.com/uso_korea/" rel="noopener">인스타그램 @uso_korea</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq" aria-labelledby="faqTitle">
+  <div class="wrap">
+    <h2 id="faqTitle">자주 묻는 질문</h2>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact" aria-labelledby="ctTitle">
+  <div class="wrap cform">
+    <div>
+      <h2 id="ctTitle">상담 및 수강 신청</h2>
+      <p class="lead" style="color:#d9ecfb">어떤 과정이 맞을지 모르겠다면 지금 다이빙 경험만 알려주세요. 담당 강사가 맞는 과정을 추천해 드려요.</p>
+    </div>
+    <form id="applyForm" novalidate>
+      <label>이름<input id="fName" name="name" autocomplete="name" required></label>
+      <label>연락처<input id="fTel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      <label class="full">관심 과정<select id="fCourse" name="course"></select></label>
+      <label>나이<select id="fAge" name="age"><option>만 10~14세</option><option>만 15~17세</option><option selected>만 18세 이상</option></select></label>
+      <label>다이빙 경험<select id="fExp" name="exp"><option>처음이에요</option><option>체험 다이빙 해봤어요</option><option>오픈워터 자격증 있어요</option><option>어드밴스드 이상이에요</option></select></label>
+      <label class="full">문의 내용<textarea id="fMsg" name="msg" placeholder="희망 일정, 궁금한 점을 적어주세요"></textarea></label>
+      <label class="full agree"><input type="checkbox" id="fAgree" required>개인정보 수집·이용에 동의합니다</label>
+      <button class="btn c full" type="submit">상담 신청하기</button>
+      <p id="formMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <b>유에스오코리아 USO KOREA</b>
+      <p>SDI 스쿠버다이빙 교육센터</p>
+      <p style="margin-top:10px">주소 <span class="blank">입력 예정</span></p>
+      <p>사업자등록번호 <span class="blank">입력 예정</span></p>
+    </div>
+    <div>
+      <b>상담 문의</b>
+      <p>전화 <span class="blank">입력 예정</span></p>
+      <p>카카오톡 채널 <span class="blank">입력 예정</span></p>
+      <p>운영시간 <span class="blank">입력 예정</span></p>
+    </div>
+    <div>
+      <b>교육 기준</b>
+      <p>모든 과정은 SDI·TDI 규정과 절차(v0126)를 따릅니다. 과정 구성은 교육생 수와 기술 수준에 따라 강사가 조정할 수 있어요.</p>
+    </div>
+    <div class="links">
+      <a href="#top">이용약관</a><a href="#top"><b style="display:inline;margin:0">개인정보처리방침</b></a><a href="https://blog.naver.com/usokoea" rel="noopener">네이버 블로그</a><a href="https://www.instagram.com/uso_korea/" rel="noopener">인스타그램</a>
+      <span style="margin-left:auto">© USO KOREA</span>
+    </div>
+  </div>
+</footer>
+
+<div class="fab"><a href="#contact">상담<br>신청</a><a href="#contact">개강<br>알림</a></div>
+<nav class="bar" aria-label="빠른 상담">
+  <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg>전화 상담</a>
+  <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4C7 4 3 7 3 11c0 2.6 1.7 4.8 4.3 6L6.5 20l3.8-2.3c.6.1 1.1.1 1.7.1 5 0 9-3 9-7s-4-6.8-9-6.8z"/></svg>카톡 상담</a>
+  <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg>수강 신청</a>
+</nav>
+
+<script>
+{
+const menu=[
+  ["USO 소식",[["교육 소식","#news","","edu"],["투어 소식","#news","","tour"],["장비 소식","#news","","gear"]]],
+  ["USO 소개",[["센터 소개","#about"],["슬로건과 교육 목표","#about"],["수상·강사 이력","#about"],["제대로 배워야 하는 이유","#why"],["블로그","https://blog.naver.com/usokoea"]]],
+  ["교육시스템",[["단계별 맞춤 교육","#system"],["이론·이러닝 교육","#system"],["수영장·제한수역 실습","#system"],["해양 실습과 사후관리","#system"]]],
+  ["교육과정",[["입문 과정","#courses","entry"],["핵심 과정","#courses","core"],["스페셜티 과정","#courses","spec"],["테크니컬 과정 (TDI)","#courses","tech"],["교육 로드맵","#roadmap"],["상담 및 수강신청","#contact"]]],
+  ["교육 성과",[["SDI 교육 기준","#results"],["수강 후기","#reviews"],["수중 영상","#reviews"]]],
+  ["고객센터",[["자주 묻는 질문","#faq"],["상담 신청","#contact"]]]
+];
+const $=id=>document.getElementById(id);
+$("sideList").innerHTML=menu.map(([g,items])=>`<dt>${g}</dt>`+items.map(([t,h,c,n])=>`<dd><a href="${h}" data-close${c?` data-cat="${c}"`:""}${n?` data-ncat="${n}"`:""}${h.startsWith("http")?' rel="noopener"':""}>${t}${h.startsWith("http")?" ↗":""}</a></dd>`).join("")).join("");
+const side=$("side"),mb=$("menuBtn");
+const setSide=o=>{side.classList.toggle("open",o);side.setAttribute("aria-hidden",!o);mb.setAttribute("aria-expanded",o);if(o)side.querySelector(".close").focus()};
+mb.addEventListener("click",()=>setSide(true));
+side.addEventListener("click",e=>{const a=e.target.closest("[data-close]");if(!a)return;if(a.dataset.cat)pickCat(a.dataset.cat);if(a.dataset.ncat)pickNcat(a.dataset.ncat);setSide(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape")setSide(false)});
+
+/* system tabs */
+const sys=[
+  ["이론 교육","현재 실력을 확인하고 필요한 지식부터 채웁니다.",["SDI 매뉴얼 또는 이러닝으로 이론 학습","복습 문제로 이해도 확인","다이브 컴퓨터 사용법과 다이빙 계획 세우기","강사와 1:1로 궁금한 점 정리"]],
+  ["수영장·제한수역","바다에 나가기 전, 안전한 곳에서 기술을 몸에 익힙니다.",["장비 착용과 점검 연습","부력 조절과 상승·하강 연습","마스크 물 빼기, 호흡기 되찾기 등 기본 기술","비상 상황 대처 연습"]],
+  ["해양 실습·사후관리","실제 바다에서 다이빙하고, 다음 단계까지 함께 계획합니다.",["과정별 SDI 수심 기준 안에서 개방수역 다이빙","매 다이빙 브리핑과 디브리핑","로그북 작성과 강사 서명","다음 과정과 펀다이빙 일정 안내"]]
+];
+let si=0;
+const drawSys=()=>{
+  $("sysTabs").innerHTML=sys.map((s,i)=>`<button role="tab" id="st${i}" aria-selected="${i===si}">${s[0]}</button>`).join("");
+  const s=sys[si];
+  $("sysPanel").innerHTML=`<div><p class="k">${si+1}단계 · ${s[0]}</p><strong>${s[1]}</strong></div><ol>${s[2].map(x=>`<li>${x}</li>`).join("")}</ol>`;
+};
+$("sysTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;si=+b.id.slice(2);drawSys()});
+drawSys();
+
+/* courses: SDI 규정과 절차 v0126 */
+const P18=a=>`만 18세 이상 (부모 동의 시 만 ${a}세부터)`;
+const C=[
+ {id:"discovery",cat:"entry",ko:"스쿠버 체험 프로그램",en:"Scuba Discovery",short:"자격증 없이 처음 해보는 스쿠버",
+  desc:"강사가 안전한 환경에서 스쿠버 다이빙을 직접 소개하는 프로그램이에요. 오픈워터 과정을 시작하기 전에 맛보기로 좋아요.",
+  f:[["최소 연령","만 10세"],["교육 시간","약 2시간"],["최대 수심","9m"]],
+  who:[P18(10),"편안하게 수영할 수 있는 분"],
+  how:["수영장 또는 제한수역 실습 최소 30분","개방수역 실습은 선택, 수심 9m 이내","모든 실습은 주간에 진행"],
+  ratio:"개방수역 강사 1명당 4명 (보조 있으면 6명), 만 15세 미만은 2명",
+  after:["강사의 직접 감독 아래 다이빙할 수 있어요","오픈 워터 스쿠버 다이버 과정에 참가할 수 있어요"]},
+ {id:"ow",cat:"entry",ko:"오픈 워터 스쿠버 다이버",en:"Open Water Scuba Diver",short:"첫 국제 다이빙 자격증",
+  desc:"강사의 직접 감독 없이도 교육받은 환경과 비슷한 바다에서 버디와 함께 안전하게 다이빙할 수 있게 해주는 입문 자격증 과정이에요.",
+  f:[["최소 연령","만 10세"],["바다 다이빙","4회"],["수료 후 최대 수심","18m"]],
+  who:["만 18세 이상, 만 10~17세는 부모 동의 필요","만 10~14세는 주니어 오픈워터 다이버로 인증돼요. 만 15세가 되면 오픈워터로 바꿀 수 있어요"],
+  how:["이론: SDI 오픈워터 매뉴얼 또는 이러닝","제한수역(수영장) 기술 실습","개방수역 다이빙 4회, 1회 15분 이상, 수심 5~18m","하루 최대 3회, 모두 주간 진행","권장 교육 시간 20시간"],
+  ratio:"강사 1명당 8명, 보조 1명마다 2명 추가 (최대 12명)",
+  after:["비슷한 환경의 바다에서 최대 18m까지 다이빙할 수 있어요","같은 등급 이상의 다이버와 버디로 다이빙할 수 있어요","감압 다이빙은 할 수 없어요","어드밴스드 어드벤처, 스페셜티 과정에 등록할 수 있어요"]},
+ {id:"aad",cat:"core",ko:"어드밴스드 어드벤처 다이버",en:"Advanced Adventure Diver",short:"스페셜티 5가지 맛보기",
+  desc:"필수 스페셜티 2가지(딥, 수중 길찾기)와 선택 스페셜티 3가지를 한 번씩 경험하는 과정이에요. 각 다이빙은 나중에 정식 스페셜티 과정의 첫 다이빙으로 인정돼요.",
+  f:[["최소 연령","만 10세"],["바다 다이빙","5회"],["딥 다이빙 수심","18~30m"]],
+  who:["오픈워터 다이버 또는 주니어 오픈워터 다이버",P18(10)],
+  how:["브리핑과 디브리핑을 포함한 다이빙 5회","필수: 딥 다이빙 1회(18~30m, 만 10~14세는 21m 이내), 수중 길찾기 1회","선택 3회: 고급부력조절, 보트, 조류, 야간 등","모든 다이빙은 해당 스페셜티 강사가 직접 감독"],
+  ratio:"강사 1명당 8명 (스페셜티별 규정이 더 엄격하면 그 기준)",
+  after:["다섯 다이빙 모두 정식 스페셜티 과정의 첫 다이빙으로 인정돼요","구조 다이버 과정에 참가할 수 있어요"]},
+ {id:"adv",cat:"core",ko:"어드밴스드 다이버",en:"Advanced Diver",short:"스페셜티 4개 + 로그 25회",
+  desc:"오픈워터 다이버가 스페셜티 4개 과정을 수료하고 다이빙 25회를 쌓으면 받는 등급이에요. 경험으로 증명하는 진짜 어드밴스드 다이버를 목표로 해요.",
+  f:[["필요 스페셜티","4개"],["다이빙 로그","25회"],["추가 교육","없음"]],
+  who:["오픈워터 다이버 이상","SDI·TDI·ERDI 스페셜티 4개 과정 수료 또는 동등 인증"],
+  how:["조건을 채우면 별도 교육 없이 인증 신청","다이빙이 없는 스페셜티는 1개만 인정","컴퓨터 나이트록스는 다이빙 스페셜티로 인정","주니어는 연령에 맞는 스페셜티 4개 필요"],
+  ratio:"해당 없음 (인증 신청 과정)",
+  after:["SDI 어드밴스드 다이버 인증을 받아요"]},
+ {id:"rescue",cat:"core",ko:"구조 다이버",en:"Rescue Diver",short:"나와 버디를 지키는 기술",
+  desc:"다이빙 사고를 예방하고, 지치거나 의식이 없는 다이버를 구조하며, 필요한 응급처치를 할 수 있도록 배우는 과정이에요.",
+  f:[["최소 연령","만 10세"],["권장 교육 시간","12시간"],["개방수역 교육","8시간"]],
+  who:[P18(10)+", 만 15세 미만은 주니어 구조 다이버","유효한 성인·아동 응급처치와 산소공급자 인증 (함께 수강 가능)","어드밴스드 어드벤처 다이버, 또는 오픈워터 + 개방수역 로그 15회 이상"],
+  how:["사고의 원인과 예방: 스트레스, 체력, 장비","자기 구조, 수면·수중 구조, 후송, 출수 방법","수심 6m에서 의식 없는 다이버를 수면으로 데려오기","구조호흡하며 50m 이상 이동, 물 밖으로 끌어내기","재압실 정보와 사고 처리 절차"],
+  ratio:"제한수역 강사 1명당 10명, 개방수역 8명 (보조 있으면 +2명)",
+  after:["지친 다이버를 구조할 수 있어요","마스터 스쿠버 다이버, 다이브마스터 과정에 참가할 수 있어요"]},
+ {id:"msd",cat:"core",ko:"마스터 스쿠버 다이버",en:"Master Scuba Diver",short:"레크리에이션 다이버 최고 등급",
+  desc:"스페셜티 4개, 구조 다이버, 다이빙 50회를 모두 갖춘 다이버에게 주어지는 레크리에이션 최고 등급이에요.",
+  f:[["필요 스페셜티","4개"],["구조 다이버","수료 필수"],["다이빙 로그","50회"]],
+  who:["SDI·TDI·ERDI 스페셜티 4개 과정 수료 또는 동등 인증","SDI 구조 다이버 또는 동등 등급","만 18세 미만은 연령 제한에 맞는 스페셜티 4개"],
+  how:["조건을 채우면 별도 교육 없이 인증 신청","다이빙이 없는 스페셜티는 1개만 인정","컴퓨터 나이트록스는 다이빙 스페셜티로 인정"],
+  ratio:"해당 없음 (인증 신청 과정)",
+  after:["SDI 마스터 스쿠버 다이버 인증을 받아요"]},
+ {id:"abc",cat:"spec",ko:"고급부력조절",en:"Advanced Buoyancy Control",short:"모든 다이빙의 기본기",
+  desc:"부력에 영향을 주는 요인을 이해하고 섬세하게 조절하는 법을 배워요. 부력이 좋아지면 다이빙이 편해지고 바닷속 환경도 지킬 수 있어요.",
+  f:[["최소 연령","만 10세"],["다이빙","2회"],["강사 1명당","8명"]],
+  who:["오픈워터 또는 주니어 오픈워터 다이버",P18(10)],
+  how:["제한수역 또는 개방수역 실습","브리핑과 디브리핑을 포함한 다이빙 2회","어드벤처 과정의 선택 다이빙으로도 인정"],
+  ratio:"강사 1명당 8명",after:["SDI 고급부력조절 스페셜티 인증을 받아요"]},
+ {id:"boat",cat:"spec",ko:"보트 다이버",en:"Boat Diver",short:"보트 종류와 다이빙 예절",
+  desc:"다양한 보트의 종류를 알고, 보트 다이빙을 안전하게 계획하고 실행하는 기술을 배워요.",
+  f:[["최소 연령","만 10세"],["보트 다이빙","2회"],["강사 1명당","8명"]],
+  who:["오픈워터 또는 주니어 오픈워터 다이버, 또는 오픈워터 교육 중인 분",P18(10)],
+  how:["다이빙 2회 모두 보트에서 진행","수면휴식, 무감압한계시간을 포함한 다이빙 계획 기록"],
+  ratio:"강사 1명당 8명",after:["SDI 보트 다이버 스페셜티 인증을 받아요"]},
+ {id:"nitrox",cat:"spec",ko:"컴퓨터 나이트록스 다이버",en:"Computer Nitrox Diver",short:"산소 22~40% 나이트록스",
+  desc:"나이트록스용 다이브 컴퓨터로 산소 40% 이하의 나이트록스를 사용하는 방법을 배워요. 바다 실습 없이 이론 중심으로 진행돼요.",
+  f:[["최소 연령","만 10세"],["바다 다이빙","없음"],["산소 농도","22~40%"]],
+  who:["오픈워터 또는 주니어 오픈워터 다이버, 또는 오픈워터 교육 중인 분",P18(10)],
+  how:["SDI 컴퓨터 나이트록스 매뉴얼 또는 이러닝","개방수역 다이빙 필수 아님","어드밴스드·마스터 조건에서 다이빙 스페셜티로 인정"],
+  ratio:"개방수역 다이빙 없음",after:["산소 40% 이하 나이트록스로 싱글 실린더 다이빙을 할 수 있어요","감압 다이빙, 여러 기체 사용, 재호흡기 다이빙은 할 수 없어요"]},
+ {id:"deep",cat:"spec",req:1,ko:"딥 다이버",en:"Deep Diver",short:"18m를 넘어 최대 40m",
+  desc:"오픈워터에서 경험한 수심보다 깊은 곳에서 다이빙을 계획하고 실행하는 법을 배워요. 최대 수심은 18m를 넘을 수 있지만 40m를 넘을 수 없어요.",
+  f:[["최소 연령","만 10세"],["다이빙","2회"],["최대 수심","40m"]],
+  who:["오픈워터 또는 주니어 오픈워터 다이버",P18(10)],
+  how:["브리핑과 디브리핑을 포함한 다이빙 2회","만 10~14세는 수심 21m 이내","컴퓨터 다이버 과정과 함께 수강 가능"],
+  ratio:"강사 1명당 4명",after:["SDI 딥 다이버 스페셜티 인증을 받아요"]},
+ {id:"drift",cat:"spec",ko:"조류 다이버",en:"Drift Diver",short:"물살을 타는 표류 다이빙",
+  desc:"조류를 따라 이동하는 표류(드리프트) 다이빙에 필요한 기술과 지식을 배워요.",
+  f:[["최소 연령","만 10세"],["표류 다이빙","2회"],["강사 1명당","8명"]],
+  who:["오픈워터 또는 주니어 오픈워터 다이버",P18(10)],
+  how:["다이빙 2회 모두 표류 다이빙으로 진행","수면휴식, 무감압한계시간을 포함한 다이빙 계획 기록"],
+  ratio:"강사 1명당 8명",after:["SDI 조류 다이버 스페셜티 인증을 받아요"]},
+ {id:"dry",cat:"spec",ko:"드라이슈트 다이버",en:"Drysuit Diver",short:"차가운 물에서도 따뜻하게",
+  desc:"드라이슈트의 종류와 액세서리, 관리와 기본 수리, 그리고 드라이슈트로 다이빙하는 기술을 배워요.",
+  f:[["최소 연령","만 12세"],["다이빙","2회"],["강사 1명당","4명"]],
+  who:["오픈워터 다이버 또는 교육 중인 분",P18(12)],
+  how:["바다 전 수영장·제한수역에서 웨이트, 부력, 상승·하강, 비상 절차 훈련 필수","브리핑과 디브리핑을 포함한 다이빙 2회"],
+  ratio:"강사 1명당 4명",after:["SDI 드라이슈트 다이버 스페셜티 인증을 받아요"]},
+ {id:"ice",cat:"spec",ko:"아이스 다이버",en:"Ice Diver",short:"얼음 아래의 고요한 바다",
+  desc:"얼음 아래 다이빙의 위험성을 알고, 아이스 다이빙을 계획하고 실행하는 법을 배워요. 겨울에도 다이빙을 즐길 수 있어요.",
+  f:[["최소 연령","만 18세"],["다이빙","2회"],["강사 1명당","2명"]],
+  who:["오픈워터 다이버","만 18세 이상"],
+  how:["브리핑과 디브리핑을 포함한 다이빙 2회","수면휴식, 무감압한계시간을 포함한 다이빙 계획 기록"],
+  ratio:"강사 1명당 2명",after:["SDI 아이스 다이버 스페셜티 인증을 받아요"]},
+ {id:"night",cat:"spec",req:1,ko:"야간/불량시야 다이버",en:"Night / Limited Visibility Diver",short:"라이트로 만나는 밤바다",
+  desc:"야간이나 시야가 나쁜 곳에서 안전하게 다이빙하는 절차를 배워요. 라이트 사용, 길찾기, 버디 절차, 의사소통, 야행성 생물 관찰까지 다뤄요.",
+  f:[["최소 연령","만 10세"],["다이빙","2회"],["강사 1명당","4명"]],
+  who:["오픈워터 또는 주니어 오픈워터 다이버",P18(10)],
+  how:["라이트가 필요한 야간 또는 불량시야 다이빙 2회","브리핑과 디브리핑, 다이빙 계획 기록"],
+  ratio:"강사 1명당 4명",after:["SDI 야간/불량시야 다이버 스페셜티 인증을 받아요"]},
+ {id:"side",cat:"spec",ko:"사이드마운트 다이버",en:"Sidemount Diver",short:"실린더를 옆구리에",
+  desc:"등에 메는 대신 몸 옆에 실린더를 장착하는 사이드마운트 방식을 안전하게 사용하는 법을 배워요.",
+  f:[["최소 연령","만 15세"],["다이빙","2회"],["최대 수심","40m 미만"]],
+  who:["오픈워터 다이버 또는 동등 등급",P18(15)],
+  how:["브리핑과 디브리핑을 포함한 개방수역 다이빙 2회","천장이 막히지 않은 환경에서만 진행","무감압한계 안에서, 본인 등급의 수심 한계 안에서 진행"],
+  ratio:"강사 1명당 8명",after:["안전정지를 하며 본인 등급 한계 안에서 사이드마운트 다이빙을 할 수 있어요"]},
+ {id:"nav",cat:"spec",req:1,ko:"수중 길찾기 다이버",en:"Underwater Navigation Diver",short:"자연 지형과 나침반으로",
+  desc:"자연 지형을 단서로 길을 찾는 법과 나침반으로 길을 찾는 법을 이론과 실습으로 배워요. 출수 지점으로 정확히 돌아오는 힘이 생겨요.",
+  f:[["최소 연령","만 10세"],["다이빙","2회"],["강사 1명당","8명"]],
+  who:["오픈워터 또는 주니어 오픈워터 다이버, 또는 동등 자격",P18(10)],
+  how:["자연단서 길찾기와 나침반 길찾기","브리핑과 디브리핑을 포함한 다이빙 2회"],
+  ratio:"강사 1명당 8명",after:["SDI 수중 길찾기 다이버 스페셜티 인증을 받아요"]},
+ {id:"t-intro",cat:"tech",org:"TDI",ko:"인트로텍",en:"Intro to Tech",short:"테크니컬 다이빙 첫걸음",
+  desc:"테크니컬 다이빙의 세계를 소개하는 과정이에요. 테크니컬 장비 구성에 익숙해지고, 부력·균형·주위 관찰력을 다듬고, 기체 운영과 다이빙 계획의 높은 수준을 미리 경험해요. 모든 다이빙은 무감압 한계 안에서 진행해요.",
+  f:[["최소 연령","만 15세"],["바다 다이빙","3회 이상"],["최대 수심","23m 미만"]],
+  who:["만 18세 이상 (부모 동의 시 만 15세부터)","SDI 오픈워터 스쿠버 다이버 또는 동등 인증","다이빙 로그 25회 이상"],
+  how:["개방수역 다이빙 최소 3회, 수심 23m 미만","어드밴스드 나이트록스와 함께 들으면 총 4회","학과와 브리핑 권장 6시간","자격 등급에 따라 나이트록스 사용 가능"],
+  ratio:"강사 1명당 6명",
+  after:["훈련받은 것과 비슷한 환경에서 테크니컬 장비를 착용하고 다이빙할 수 있어요","TDI 어드밴스드 나이트록스, 감압절차 과정에 지원할 수 있어요"]},
+ {id:"t-side",cat:"tech",org:"TDI",ko:"사이드마운트 다이버 (TDI)",en:"TDI Sidemount Diver",short:"테크니컬 사이드마운트",
+  desc:"몸 옆에 주 실린더를 장착하는 사이드마운트 방식을 테크니컬 다이빙 수준으로 배워요. 감압절차, 익스텐디드 레인지, 트라이믹스 과정과 함께 수강할 수 있어요.",
+  f:[["최소 연령","만 18세"],["바다 다이빙","3회 (90분 이상)"],["교육 기간","최소 2일"]],
+  who:["만 18세 이상","오픈워터 스쿠버 다이버"],
+  how:["개방수역 다이빙 3회, 총 90분 이상","어드밴스드 나이트록스와 함께 들으면 총 4회","학과와 브리핑 권장 4시간, 최소 2일 이상","모든 다이빙은 본인 등급의 수심 한계 안에서 진행","다른 TDI 과정과 함께 들으면 두 과정 기준을 모두 충족"],
+  ratio:"강사 1명당 4명",
+  after:["안전정지와 필요한 의무 감압을 하며 사이드마운트 다이빙을 할 수 있어요","본인 인증 등급의 한계 안에서 다이빙해요"]},
+ {id:"t-nitrox",cat:"tech",org:"TDI",ko:"나이트록스 다이버",en:"TDI Nitrox Diver",short:"EAN 22~40% 입문",
+  desc:"나이트록스(EAN)를 호흡 기체로 쓰고 싶은 레크리에이션 다이버를 위한 입문 과정이에요. 산소 22~40% 나이트록스의 장점과 위험성, 올바른 사용법을 배워요.",
+  f:[["최소 연령","만 15세"],["바다 다이빙","2회 권장"],["산소 농도","22~40%"]],
+  who:["만 18세 이상 (부모 동의 시 만 15세부터)","SDI 오픈워터 다이버 또는 오픈워터 교육 중인 분"],
+  how:["이론 중심, 권장 학과 3시간","나이트록스 다이빙 2회 권장 (필수 아님)","TDI 테이블과 공기전환수심(EAD) 계산","최대허용수심(MOD) 기록을 포함한 나이트록스 실린더 분석","필기시험 합격"],
+  ratio:"이론 중심 과정 (개방수역 평가 필수 아님)",
+  after:["EAN 22~40%로 감압이 필요 없는 다이빙을 할 수 있어요","의무 감압, 두 가지 이상 기체, 재호흡기 다이빙은 할 수 없어요","TDI 어드밴스드 나이트록스, 감압절차 과정에 지원할 수 있어요"]},
+ {id:"t-an",cat:"tech",org:"TDI",ko:"어드밴스드 나이트록스 다이버",en:"TDI Advanced Nitrox Diver",short:"EAN21부터 산소 100%까지",
+  desc:"수심 40m 이내에서 산소 21%부터 100%까지 나이트록스를 무감압 한계 안에서 올바르게 사용하는 법을 배워요. 감압절차, 인트로텍 과정과 함께 들을 수 있어요.",
+  f:[["최소 연령","만 15세"],["바다 다이빙","4회 (100분 이상)"],["최대 수심","40m"]],
+  who:["만 18세 이상 (부모 동의 시 만 15세부터)","TDI 나이트록스 다이버 또는 동등 인증","다이빙 로그 25회 이상","감압절차와 함께 들으면 만 18세 이상"],
+  how:["개방수역 다이빙 최소 4회, 총 100분 이상","감압절차와 함께 들으면 수심 45m 이내에서 총 6회","인트로텍이나 사이드마운트와 함께 들으면 총 4회, 수심 23m 이내","학과와 브리핑 권장 6시간","필기시험 합격"],
+  ratio:"강사 1명당 8명",
+  after:["교육받은 것과 비슷한 환경에서 EAN21~산소 100%로 다이빙할 수 있어요","TDI 감압절차, 익스텐디드 레인지 과정에 지원할 수 있어요"]},
+ {id:"t-dp",cat:"tech",org:"TDI",ko:"감압절차 다이버",en:"TDI Decompression Procedures Diver",short:"계획된 감압 다이빙, 최대 45m",
+  desc:"스테이지 감압 다이빙의 이론과 절차, 계획 수립을 배워요. 최대 수심 45m 이내에서 산소와 나이트록스를 감압 기체로 쓰는 표준 감압 다이빙을 계획하고 실행해요.",
+  f:[["최소 연령","만 18세"],["바다 다이빙","4회 이상"],["최대 수심","45m"]],
+  who:["만 18세 이상","SDI 어드밴스드 어드벤처 다이버, 어드밴스드 또는 동등 인증","다이빙 로그 25회 이상"],
+  how:["개방수역 다이빙 최소 4회, 그중 2회는 30m 이상","어드밴스드 나이트록스와 함께 들으면 최소 6회","인트로텍 또는 사이드마운트까지 세 과정을 함께 들으면 최소 8회","학과와 브리핑 권장 6시간"],
+  ratio:"강사 또는 보조강사 1명당 4명",
+  after:["훈련과 비슷한 환경에서 강사 감독 없이 감압 다이빙을 할 수 있어요","TDI 익스텐디드 레인지, 트라이믹스, 어드밴스드 침몰선 과정에 지원할 수 있어요"]},
+ {id:"t-erd",cat:"tech",org:"TDI",ko:"익스텐디드 레인지 다이버",en:"TDI Extended Range Diver",short:"공기로 최대 55m",
+  desc:"공기를 사용해 수심 55m까지 다이빙하는 과정이에요. 나이트록스나 산소로 단계적인 감압을 하며, 공기를 사용한 대심도 다이빙에 필요한 기술과 장비, 위험성을 배워요.",
+  f:[["최소 연령","만 18세"],["바다 다이빙","4회 (100분 이상)"],["최대 수심","55m"]],
+  who:["만 18세 이상","TDI 어드밴스드 나이트록스와 감압절차 다이버 또는 동등 인증","다이빙 로그 100회, 그중 25회는 30m 이상"],
+  how:["개방수역 다이빙 최소 4회, 총 100분 이상","모든 다이빙 30m 이상, 그중 2회는 40m보다 깊게","학과와 브리핑 권장 8시간","필기시험 합격"],
+  ratio:"강사 또는 보조강사 1명당 4명",
+  after:["훈련과 비슷한 환경에서 강사 감독 없이 감압 다이빙을 할 수 있어요","TDI 트라이믹스, 어드밴스드 트라이믹스, 어드밴스드 침몰선 과정에 지원할 수 있어요"]},
+ {id:"t-trimix",cat:"tech",org:"TDI",ko:"트라이믹스 다이버",en:"TDI Trimix Diver",short:"헬륨 혼합기체, 60m 미만",
+  desc:"수심 60m 미만에서 헬륨이 들어간 혼합기체로 다이빙하고, 나이트록스나 산소를 감압 기체로 쓰는 법을 배워요. 산소 18% 이상, END 최대 30m를 적용한 기체를 사용해요.",
+  f:[["최소 연령","만 18세"],["감압 다이빙","4회 (100분 이상)"],["최대 수심","60m 미만"]],
+  who:["만 18세 이상","TDI 어드밴스드 나이트록스와 감압절차 다이버 또는 동등 인증","다이빙 로그 100회 이상"],
+  how:["트라이믹스를 주 기체로 쓰는 감압 다이빙 4회, 총 100분 이상","그중 2회는 수심 40m 이상","학과와 브리핑 권장 8시간","필기시험 합격"],
+  ratio:"강사 또는 보조강사 1명당 4명",
+  after:["산소 18% 이상의 트라이믹스로, 훈련과 비슷한 환경에서 강사 감독 없이 다이빙할 수 있어요"]},
+ {id:"t-blender",cat:"tech",org:"TDI",ko:"나이트록스 기체 혼합자",en:"TDI Nitrox Gas Blender",short:"나이트록스를 직접 만드는 기술",
+  desc:"레크리에이션 다이빙용 나이트록스를 안전하게 혼합하는 방법을 배워요. 산소 취급의 위험성, 컴프레서와 필터, 혼합 방식, 산소 분석까지 다뤄요. 다이빙이 없는 과정이에요.",
+  f:[["최소 연령","만 18세"],["바다 다이빙","없음"],["혼합 실습","실린더 5개 이상"]],
+  who:["만 18세 이상"],
+  how:["기체 혼합자의 책임, 산소의 위험성과 발화 예방","컴프레서, 실린더, 필터 시스템","연속 흐름, 질소 제거, 사전 혼합, 부분압 혼합 방식","나이트록스 실린더 5개 이상 혼합·분석 (목표 산소 성분 ±1% 이내)","제조 기록 작성, 필기시험 합격","학과와 브리핑 권장 2시간"],
+  ratio:"해당 없음 (다이빙 없는 과정)",
+  after:["강사의 직접 감독 없이 나이트록스 기체를 혼합할 수 있어요"]}
+];
+const cats=[["entry","입문 과정"],["core","핵심 과정"],["spec","스페셜티 과정"],["tech","테크니컬 (TDI)"]];
+let cc="entry",cid="discovery";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const li=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+const drawC=()=>{
+  $("cat").innerHTML=cats.map(([k,t])=>`<button role="tab" data-k="${k}" aria-selected="${k===cc}">${t} <small style="opacity:.6">${C.filter(c=>c.cat===k).length}</small></button>`).join("");
+  $("reqnote").hidden=cc!=="spec";
+  $("clist").innerHTML=C.filter(c=>c.cat===cc).sort((a,b)=>(b.req||0)-(a.req||0)).map(c=>`<button role="tab" data-id="${c.id}" aria-selected="${c.id===cid}"${c.req?' class="isreq"':""}><span>${c.req?'<span class="req">필수</span>':""}${esc(c.ko)}</span><small>${esc(c.short)}</small></button>`).join("");
+  const c=C.find(x=>x.id===cid);
+  $("cdetail").innerHTML=`<p class="en">${c.org||"SDI"} · ${esc(c.en)}</p><h3>${c.req?'<span class="req big">필수 과정</span>':""}${esc(c.ko)}</h3>${c.req?'<p class="reqline">유에스오코리아 교육과정에서 반드시 이수하는 필수 스페셜티예요.</p>':""}<p class="desc">${esc(c.desc)}</p>
+   <div class="facts">${c.f.map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div>
+   <table class="ctable"><tbody>
+    <tr><th>수강 대상</th><td>${li(c.who)}</td></tr>
+    <tr><th>교육 구성</th><td>${li(c.how)}</td></tr>
+    <tr><th>개방수역 인원</th><td>${esc(c.ratio)}</td></tr>
+    <tr><th>수료 후</th><td>${li(c.after)}</td></tr>
+    <tr><th>수강료</th><td>상담 시 안내 (교재, 장비 대여, 입장료 포함 여부 함께 안내)</td></tr>
+   </tbody></table>
+   <div class="cdo"><a class="btn c" href="#contact" data-apply="${c.id}">이 과정 상담 신청</a><a class="btn o" href="#roadmap">로드맵 보기</a></div>`;
+};
+const pickCat=k=>{cc=k;const l=C.filter(c=>c.cat===k);cid=(l.find(c=>c.req)||l[0]).id;drawC()};
+const pickCourse=id=>{const c=C.find(x=>x.id===id);if(!c)return;cc=c.cat;cid=id;drawC()};
+$("cat").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pickCat(b.dataset.k)});
+$("clist").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cid=b.dataset.id;drawC()}});
+$("cdetail").addEventListener("click",e=>{const a=e.target.closest("[data-apply]");if(a)$("fCourse").value=a.dataset.apply});
+drawC();
+
+const ART={
+ diver:`<svg viewBox="0 0 400 500" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><g fill="#fff" opacity=".14"><path d="M160 0h40L120 500H60z"/><path d="M260 0h26l-10 500h-60z"/></g><g transform="translate(200 210) rotate(-12)"><rect x="-70" y="-26" width="120" height="28" rx="14" fill="#ff8a6b"/><path d="M-80 0c40-10 90-12 130-6 16 3 24 16 18 30-38 12-94 14-146 4z" fill="#123d6b"/><circle cx="84" cy="10" r="22" fill="#123d6b"/><path d="M78 0h30l-4 10h-26z" fill="#7cd1ff"/><path d="M-80 8c-30-16-60-14-86-4 26 4 52 16 80 26z" fill="#ff5b3a"/></g><g fill="#d8f0ff"><circle cx="300" cy="160" r="7"/><circle cx="310" cy="120" r="4"/><circle cx="296" cy="90" r="5"/></g></svg>`,
+ tech:`<svg viewBox="0 0 400 500" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><g transform="translate(70 120)">${[0,1,2,3,4,5].map(i=>`<rect x="${i*44}" y="${i*10}" width="30" height="210" rx="15" fill="#3f6df0" opacity="${.35+i*.08}"/>`).join("")}<rect x="132" y="-10" width="34" height="240" rx="17" fill="#ff7a3c"/><rect x="132" y="-10" width="12" height="240" rx="6" fill="#ffd0b5" opacity=".6"/></g></svg>`,
+ video:`<svg viewBox="0 0 400 500" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><ellipse cx="200" cy="200" rx="150" ry="60" fill="#fff" opacity=".08"/><path d="M120 190c30-30 130-30 160 0-30 20-130 20-160 0z" fill="#c8f1ff" opacity=".3"/><g fill="#d8f0ff" opacity=".7"><circle cx="90" cy="320" r="6"/><circle cx="320" cy="300" r="4"/><circle cx="300" cy="120" r="5"/></g></svg>`,
+ reef:`<svg viewBox="0 0 400 500" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><path d="M0 380c60-30 120-20 180 10 60-30 140-40 220 0V500H0z" fill="#041d38" opacity=".6"/></svg>`
+};
+/* USO 소식 (교육·투어·장비): 관리자가 글을 쓰고 고쳐요. 글은 db의 notices 컬렉션에 저장돼요. */
+const NCATS=[["all","전체"],["edu","교육 소식"],["tour","투어 소식"],["gear","장비 소식"]];
+const CATSTYLE={edu:{art:"diver",a:"#0b78c9",b:"#06315e",tag:"교육"},tour:{art:"tour",a:"#0f8f9a",b:"#06315e",tag:"투어"},gear:{art:"gear",a:"#1b4fd8",b:"#0a1f5c",tag:"장비"}};
+ART.tour=`<svg viewBox="0 0 400 500" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><circle cx="300" cy="110" r="44" fill="#ffe7a8" opacity=".85"/><path d="M0 260c60-12 120 8 200-4s140-14 200 0V500H0z" fill="#0a4f94" opacity=".55"/><path d="M110 240l40-70 34 54 26-30 40 46z" fill="#2fb3a1" opacity=".8"/><g transform="translate(150 250)"><path d="M0 0h140l-22 34H18z" fill="#fff"/><rect x="40" y="-30" width="50" height="30" rx="4" fill="#ff5b3a"/><path d="M64 -30v-40l30 22z" fill="#ffe14d"/></g></svg>`;
+ART.gear=`<svg viewBox="0 0 400 500" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><g transform="translate(180 90)"><rect x="0" y="40" width="70" height="250" rx="35" fill="#ff7a3c"/><rect x="0" y="40" width="22" height="250" rx="11" fill="#ffd0b5" opacity=".6"/><rect x="22" y="10" width="26" height="34" rx="6" fill="#c9d6e2"/><path d="M48 24c50 0 70 30 70 70" stroke="#0b1b2e" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="118" cy="104" r="22" fill="#0b1b2e"/><circle cx="118" cy="104" r="10" fill="#7cd1ff"/></g></svg>`;
+const nt=$("ntrack"),nm=$("nmodal"),nv=$("nview"),ne=$("nedit"),nc=$("nconfirm");
+let posts=[],ncat="all",ni=0,isAdmin=false,ndb=null,nassets=null,loaded=false,loadErr="";
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+const fmtDate=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?`${m[1]}.${m[2]}.${m[3]}`:""};
+const safeLink=u=>typeof u==="string"&&u.startsWith("https://")?u:"";
+const imgUrl=p=>p.imgId?"/_blob/"+encodeURIComponent(p.imgId):"";
+const catName=k=>(NCATS.find(c=>c[0]===k)||["","소식"])[1];
+const visible=()=>posts.filter(p=>ncat==="all"||p.cat===ncat).sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||String(b.date).localeCompare(String(a.date))||(b.createdAt||0)-(a.createdAt||0));
+const tabsHtml=()=>NCATS.map(([k,t])=>`<button role="tab" data-nc="${k}" aria-selected="${k===ncat}">${t}</button>`).join("");
+const ncard=p=>{const st=CATSTYLE[p.cat]||CATSTYLE.edu,u=imgUrl(p);return `<button type="button" class="ncard" data-pid="${esc(p.id)}" style="--a:${st.a};--b:${st.b}" aria-label="${esc(p.title)}">${u?`<img src="${esc(u)}" alt="">`:ART[st.art]}${p.pinned?'<span class="pin">고정</span>':""}<div class="ntxt"><span class="ntag">${esc(catName(p.cat))}</span><h3>${esc(p.title)}</h3><p>${esc(p.sub||fmtDate(p.date))}</p></div></button>`};
+const drawNews=()=>{
+  $("ntabs").innerHTML=tabsHtml();$("ntabs2").innerHTML=tabsHtml();
+  const v=visible();
+  if(!v.length){
+    const msg=!loaded?["소식을 불러오는 중이에요",""]:loadErr?["소식을 불러오지 못했어요",loadErr]:[ncat==="all"?"아직 등록된 소식이 없어요":`아직 등록된 ${catName(ncat)}이 없어요`,isAdmin?"오른쪽 위 '새 글 쓰기'로 첫 글을 올려보세요.":"곧 새로운 소식으로 찾아올게요."];
+    nt.innerHTML=`<div class="nempty"><div><b>${esc(msg[0])}</b>${esc(msg[1])}</div></div>`;
+  } else nt.innerHTML=v.map(ncard).join("");
+  const one=v.length<2;$("nprev").hidden=one;$("nnext").hidden=one;
+  $("ntitle").hidden=!v.length;document.querySelector(".nctl").hidden=!v.length;
+  $("nlist").innerHTML=v.length?v.map(p=>`<li><button type="button" data-pid="${esc(p.id)}"><span class="c">${esc((CATSTYLE[p.cat]||CATSTYLE.edu).tag)}</span><b>${p.pinned?"[고정] ":""}${esc(p.title)}</b><span class="d">${esc(fmtDate(p.date))}</span></button></li>`).join(""):`<li class="none">등록된 글이 없어요.</li>`;
+  nt.scrollLeft=0;setN(0);
+};
+const setN=i=>{const v=visible();ni=Math.max(0,Math.min(i,v.length-1));if(!v.length)return;$("ncount").innerHTML=`<b>${ni+1}</b> / ${v.length}`;$("ntitleText").textContent=v[ni].title;$("ntitle").dataset.pid=v[ni].id};
+const goN=i=>{const v=visible();if(v.length<2)return;i=(i+v.length)%v.length;const c=nt.children[i];nt.scrollTo({left:c.offsetLeft-nt.offsetLeft,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+let nraf=0;
+nt.addEventListener("scroll",()=>{cancelAnimationFrame(nraf);nraf=requestAnimationFrame(()=>{const c=nt.children[0];if(!c)return;const w=c.offsetWidth+16;setN(nt.scrollLeft+nt.clientWidth>=nt.scrollWidth-4?visible().length-1:Math.round(nt.scrollLeft/w))})});
+$("nprev").addEventListener("click",()=>goN(ni-1));
+$("nnext").addEventListener("click",()=>goN(ni+1));
+nt.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();goN(ni+1)}if(e.key==="ArrowLeft"){e.preventDefault();goN(ni-1)}});
+const pickNcat=k=>{ncat=k;drawNews()};
+for(const id of ["ntabs","ntabs2"])$(id).addEventListener("click",e=>{const b=e.target.closest("[data-nc]");if(b)pickNcat(b.dataset.nc)});
+/* modals */
+let lastFocus=null;
+const openM=m=>{lastFocus=document.activeElement;m.classList.add("open");(m.querySelector("[data-mclose]")||m).focus()};
+const closeM=m=>{m.classList.remove("open");lastFocus?.focus?.()};
+for(const m of [nm,nv,ne,nc])m.addEventListener("click",e=>{if(e.target===m||e.target.closest("[data-mclose]")){e.preventDefault();closeM(m)}});
+addEventListener("keydown",e=>{if(e.key==="Escape")for(const m of [nc,ne,nv,nm])if(m.classList.contains("open")){closeM(m);break}});
+let cur=null;
+const showPost=id=>{const p=posts.find(x=>x.id===id);if(!p)return;cur=p;
+  $("vMeta").innerHTML=`<b>${esc(catName(p.cat))}</b> · ${esc(fmtDate(p.date))}`;
+  $("vTitle").textContent=p.title;
+  const u=imgUrl(p),im=$("vImg");im.hidden=!u;if(u)im.src=u;else im.removeAttribute("src");
+  $("vBody").textContent=p.body||p.sub||"";
+  const l=safeLink(p.link);$("vLinkWrap").hidden=!l;if(l)$("vLink").href=l;
+  $("vAdmin").hidden=!isAdmin;openM(nv)};
+nt.addEventListener("click",e=>{const b=e.target.closest("[data-pid]");if(b)showPost(b.dataset.pid)});
+$("ntitle").addEventListener("click",()=>showPost($("ntitle").dataset.pid));
+$("nall").addEventListener("click",()=>openM(nm));
+$("nlist").addEventListener("click",e=>{const b=e.target.closest("[data-pid]");if(b){closeM(nm);showPost(b.dataset.pid)}});
+/* editor */
+$("eCat").innerHTML=NCATS.slice(1).map(([k,t])=>`<option value="${k}">${t}</option>`).join("");
+let editId=null,eImg=null,eFileBlob=null;
+const setPrev=src=>{const p=$("ePrev");p.hidden=!src;if(src)p.src=src;else p.removeAttribute("src");$("eImgDel").hidden=!src};
+const openEditor=p=>{editId=p?p.id:null;eImg=p?.imgId||null;eFileBlob=null;
+  $("eHead").textContent=p?"글 수정":"새 글 쓰기";
+  $("eCat").value=p?.cat||(ncat!=="all"?ncat:"edu");$("eDate").value=p?.date||today();
+  $("eTitle").value=p?.title||"";$("eSub").value=p?.sub||"";$("eBody").value=p?.body||"";
+  $("eLink").value=p?.link||"";$("ePin").checked=!!p?.pinned;$("eFile").value="";
+  setPrev(eImg?"/_blob/"+encodeURIComponent(eImg):"");$("eMsg").textContent="";$("eFile").closest(".eimg").hidden=!nassets;
+  openM(ne);$("eTitle").focus()};
+$("nNew").addEventListener("click",()=>openEditor(null));
+$("vEdit").addEventListener("click",()=>{closeM(nv);openEditor(cur)});
+$("eFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith("image/")){$("eMsg").textContent="이미지 파일만 올릴 수 있어요.";return}eFileBlob=f;setPrev(URL.createObjectURL(f))});
+$("eImgDel").addEventListener("click",()=>{eImg=null;eFileBlob=null;$("eFile").value="";setPrev("")});
+$("eForm").addEventListener("submit",async e=>{e.preventDefault();const m=$("eMsg");
+  const title=$("eTitle").value.trim(),link=$("eLink").value.trim();
+  if(!title){m.textContent="제목을 입력해 주세요.";return}
+  if(link&&!link.startsWith("https://")){m.textContent="링크는 https:// 로 시작해야 해요.";return}
+  if(!ndb){m.textContent="지금은 저장할 수 없어요. 잠시 후 다시 시도해 주세요.";return}
+  const btn=$("eSave");btn.disabled=true;m.style.color="#0a63b8";m.textContent="저장하는 중이에요...";
+  try{
+    if(eFileBlob){if(!nassets)throw new Error("이미지를 올릴 권한이 없어요.");m.textContent="이미지를 올리는 중이에요...";const r=await nassets.upload(eFileBlob);eImg=r.id}
+    const old=editId?posts.find(x=>x.id===editId):null,now=Date.now();
+    const id=editId||("n"+now.toString(36)+Math.random().toString(36).slice(2,6));
+    await ndb.doc("notices/"+id).set({cat:$("eCat").value,title,sub:$("eSub").value.trim(),body:$("eBody").value,date:$("eDate").value||today(),link,pinned:$("ePin").checked,imgId:eImg||null,createdAt:old?.createdAt||now,updatedAt:now});
+    m.textContent="";closeM(ne);
+  }catch(err){m.style.color="#c0331a";m.textContent="저장하지 못했어요: "+(err?.message||"다시 시도해 주세요.")}
+  finally{btn.disabled=false}
+});
+$("vDel").addEventListener("click",()=>openM(nc));
+$("cYes").addEventListener("click",async()=>{if(!cur||!ndb)return;const b=$("cYes");b.disabled=true;try{await ndb.doc("notices/"+cur.id).delete();closeM(nc);closeM(nv)}catch(err){$("cText").textContent="삭제하지 못했어요: "+(err?.message||"다시 시도해 주세요.")}finally{b.disabled=false}});
+/* data */
+drawNews();
+let nauto=0;
+const startAuto=()=>{if(!nauto&&!matchMedia("(prefers-reduced-motion: reduce)").matches)nauto=setInterval(()=>{if(!document.hidden&&!document.querySelector(".modal.open"))goN(ni+1)},6000)};
+for(const ev of ["pointerdown","keydown","wheel","touchstart"])nt.addEventListener(ev,()=>{clearInterval(nauto);nauto=-1},{passive:true});
+startAuto();
+(async()=>{
+  const cl=window.claude;
+  const timer=setTimeout(()=>{if(!loaded){loaded=true;loadErr="잠시 후 다시 열어 주세요.";drawNews()}},10000);
+  ndb=cl?await cl.use("db"):null;
+  if(!ndb){clearTimeout(timer);loaded=true;loadErr="네이버 블로그에서도 소식을 볼 수 있어요.";drawNews();return}
+  const user=await cl.use("user");isAdmin=(await user?.canEdit())??false;
+  if(isAdmin){nassets=await cl.use("assets");$("nNew").hidden=false}
+  ndb.collection("notices").onSnapshot(s=>{clearTimeout(timer);loaded=true;loadErr="";posts=s.docs.filter(d=>d.exists).map(d=>({id:d.id,...d.data()}));drawNews()},err=>{clearTimeout(timer);loaded=true;loadErr="잠시 후 다시 열어 주세요.";drawNews()});
+})();
+
+/* roadmap */
+const road=[["discovery","체험","스쿠버 체험","약 2시간"],["ow","OW","오픈 워터","다이빙 4회"],["aad","AAD","어드밴스드 어드벤처","다이빙 5회"],["adv","ADV","어드밴스드","스페셜티 4개 · 25회"],["rescue","RD","구조 다이버","권장 12시간"],["msd","MSD","마스터 스쿠버","구조 + 50회"]];
+const road2=[["t-nitrox","EAN","나이트록스","산소 22~40%"],["t-intro","ITT","인트로텍","23m 미만"],["t-an","AN","어드밴스드 나이트록스","최대 40m"],["t-dp","DP","감압절차","최대 45m"],["t-erd","ERD","익스텐디드 레인지","공기로 55m"],["t-trimix","TMX","트라이믹스","60m 미만"]];
+const rm=a=>a.map(([id,k,t,s])=>`<a href="#courses" data-id="${id}"><i>${k}</i><b>${t}</b><span>${s}</span></a>`).join("");
+$("road").innerHTML=rm(road);$("road2").innerHTML=rm(road2);
+for(const r of ["road","road2"])$(r).addEventListener("click",e=>{const a=e.target.closest("a");if(a)pickCourse(a.dataset.id)});
+
+/* faq */
+const faq=[
+ ["수영을 잘 못해도 배울 수 있나요?","스쿠버 체험 프로그램은 편안하게 수영할 수 있는 정도면 참가할 수 있어요. 수영이 걱정된다면 수영장 실습에서 강사가 물에 익숙해지는 것부터 도와드려요. 상담 때 수영 경험을 알려주세요."],
+ ["몇 살부터 배울 수 있나요?","SDI 기준으로 스쿠버 체험과 오픈워터는 부모 동의가 있으면 만 10세부터 가능해요. 만 10~14세는 주니어 오픈워터 다이버로 인증되고, 만 15세가 되면 오픈워터 다이버로 바꿀 수 있어요. 드라이슈트는 만 12세, 사이드마운트는 만 15세, 아이스 다이버는 만 18세부터예요."],
+ ["오픈워터를 따면 어디까지 다이빙할 수 있나요?","교육받은 환경과 비슷한 바다에서 최대 18m까지, 같은 등급 이상의 버디와 함께 다이빙할 수 있어요. 더 깊이 들어가려면 딥 다이버 과정(최대 40m)을 들으면 돼요."],
+ ["어드밴스드 어드벤처와 어드밴스드 다이버는 뭐가 다른가요?","어드밴스드 어드벤처 다이버는 스페셜티 5가지를 한 번씩 경험하는 교육 과정이에요. 어드밴스드 다이버는 스페셜티 4개 과정을 수료하고 다이빙 25회를 쌓으면 별도 교육 없이 신청하는 등급이에요."],
+ ["다른 단체 자격증이 있어도 스페셜티를 들을 수 있나요?","대부분의 SDI 스페셜티는 오픈워터 다이버 또는 동등 자격이면 수강할 수 있어요. 가지고 계신 자격증을 상담 때 알려주세요."],
+ ["테크니컬 다이빙은 언제부터 배울 수 있나요?","TDI 인트로텍과 어드밴스드 나이트록스는 다이빙 로그 25회가 있으면 시작할 수 있어요(부모 동의 시 만 15세부터). 감압절차는 만 18세 이상, 어드밴스드 어드벤처 이상, 로그 25회가 필요해요. 익스텐디드 레인지와 트라이믹스는 어드밴스드 나이트록스와 감압절차를 마치고 로그 100회가 있어야 해요."],
+ ["SDI 컴퓨터 나이트록스와 TDI 나이트록스는 뭐가 다른가요?","둘 다 산소 22~40% 나이트록스로 감압 없는 다이빙을 하는 입문 과정이에요. SDI 과정은 부모 동의 시 만 10세부터, TDI 과정은 만 15세부터 들을 수 있어요. TDI 과정을 마치면 TDI 어드밴스드 나이트록스로 이어서 배울 수 있어요."],
+ ["장비가 없어도 되나요?","교육에 필요한 기본 스쿠버 장비는 대여할 수 있어요. 대여 범위와 비용은 과정별로 상담 때 안내해 드려요."]
+];
+$("faqList").innerHTML=faq.map(([q,a],i)=>`<details${i?"":" open"}><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+/* form */
+$("fCourse").innerHTML=`<option value="">아직 모르겠어요 (추천받기)</option>`+cats.map(([k,t])=>`<optgroup label="${t}">${C.filter(c=>c.cat===k).map(c=>`<option value="${c.id}">${esc(c.ko)}</option>`).join("")}</optgroup>`).join("");
+$("applyForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const m=$("formMsg");
+  if(!$("fName").value.trim()||!$("fTel").value.trim()){m.textContent="이름과 연락처를 입력해 주세요.";return}
+  if(!$("fAgree").checked){m.textContent="개인정보 수집·이용에 동의해 주세요.";return}
+  m.textContent="시안 페이지라 신청서가 아직 전송되지 않아요. 실제 운영 시 문자·카카오톡·이메일 접수와 연결할 수 있어요.";
+});
+
+addEventListener("claude:export",e=>e.detail.setRows("#cdetail",C.map(c=>({"분류":cats.find(k=>k[0]===c.cat)[1],"과정":c.ko,"영문":c.en,"수강 대상":c.who.join(" / "),"교육 구성":c.how.join(" / "),"개방수역 인원":c.ratio,"수료 후":c.after.join(" / ")}))));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#fName,#fTel,#fCourse,#fAge,#fExp,#fMsg,#fAgree').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

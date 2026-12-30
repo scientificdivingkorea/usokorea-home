@@ -43,6 +43,7 @@ HEAD = '''<meta name="description" content="인천 스쿠버다이빙 교육센�
 <meta name="apple-mobile-web-app-title" content="유에스오코리아">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"유에스오코리아 (USO KOREA)","description":"인천 스쿠버다이빙 교육센터 · SDI·TDI 교육과정","url":"https://scientificdivingkorea.github.io/usokorea-home/","logo":"https://scientificdivingkorea.github.io/usokorea-home/icons/icon-512.png","telephone":"+82-70-4239-5236","address":{"@type":"PostalAddress","streetAddress":"소래역서로2번길 23, 102호","addressLocality":"남동구","addressRegion":"인천광역시","addressCountry":"KR"},"sameAs":["https://www.instagram.com/uso_korea/","https://blog.naver.com/usokoea"]}</script>
 '''
 rep('<title>유에스오코리아 홈페이지</title>\n', '<title>유에스오코리아 · 인천 스쿠버다이빙 교육센터 (SDI·TDI)</title>\n' + HEAD)
 
@@ -69,9 +70,11 @@ LOGIN = '''<div class="modal" id="nlogin" role="dialog" aria-modal="true" aria-l
   <form class="mbox small" id="lForm"><button class="x" type="button" data-mclose aria-label="닫기">×</button>
     <h3 id="lHead">관리자 로그인</h3>
     <div class="egrid" style="grid-template-columns:minmax(0,1fr)">
-      <label>이메일<input id="lEmail" type="email" autocomplete="username" required></label>
-      <label>비밀번호<input id="lPw" type="password" autocomplete="current-password" required></label>
+      <label>이메일 (아이디)<input id="lEmail" name="username" type="email" autocomplete="username" required></label>
+      <label>비밀번호<input id="lPw" name="password" type="password" autocomplete="current-password" required></label>
+      <label class="chk"><input type="checkbox" id="lSave">아이디 저장</label>
     </div>
+    <p class="lnote">비밀번호는 브라우저가 "비밀번호 저장"을 물어볼 때 <b>저장</b>을 누르면 다음부터 자동으로 채워져요. 로그인하면 로그아웃할 때까지 이 기기에서는 로그인 상태가 유지돼요.</p>
     <p class="emsg" id="lMsg" role="status"></p>
     <div class="eact"><button class="btn c" type="submit" id="lBtn">로그인</button></div>
   </form>
@@ -80,7 +83,7 @@ LOGIN = '''<div class="modal" id="nlogin" role="dialog" aria-modal="true" aria-l
 rep('<div class="modal" id="nconfirm"', LOGIN + '<div class="modal" id="nconfirm"')
 rep('<a href="https://www.instagram.com/uso_korea/" rel="noopener">인스타그램</a>',
     '<a href="https://www.instagram.com/uso_korea/" rel="noopener">인스타그램</a><a href="#admin" id="aLink">관리자 로그인</a>')
-rep('.nadmin{margin-left:auto}', '.nadmin{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.nout-msg{font-size:13px;color:#c0331a}')
+rep('.nadmin{margin-left:auto}', '.nadmin{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.nout-msg{font-size:13px;color:#c0331a}.lnote{margin-top:12px;font-size:13px;color:var(--sub);line-height:1.6}')
 
 # 5) 스크립트 파일: 설정·Supabase·웹앱
 i = s.index('const NCATS'); j = s.rfind('<script>', 0, i)

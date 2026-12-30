@@ -22,7 +22,10 @@
     drawNews();
   };
   const lg=$("nlogin");
-  const openLogin=async()=>{const {data}=await sb.auth.getSession();if(data.session){await sb.auth.signOut();return}$("lMsg").textContent="";openM(lg);$("lEmail").focus()};
+  const ID_KEY="uso:admin-id";
+  const openLogin=async()=>{const {data}=await sb.auth.getSession();if(data.session){await sb.auth.signOut();return}
+    let saved="";try{saved=localStorage.getItem(ID_KEY)||""}catch(e){}
+    $("lEmail").value=saved||$("lEmail").value;$("lSave").checked=!!saved;$("lMsg").textContent="";openM(lg);(saved?$("lPw"):$("lEmail")).focus()};
   $("aLink").addEventListener("click",e=>{e.preventDefault();openLogin()});
   $("nOut").addEventListener("click",()=>sb.auth.signOut());
   if(location.hash==="#admin")openLogin();
@@ -30,6 +33,8 @@
   $("lForm").addEventListener("submit",async e=>{e.preventDefault();const m=$("lMsg"),b=$("lBtn");b.disabled=true;m.style.color="#0a63b8";m.textContent="로그인하는 중이에요...";
     const {error}=await sb.auth.signInWithPassword({email:$("lEmail").value.trim(),password:$("lPw").value});
     b.disabled=false;if(error){m.style.color="#c0331a";m.textContent="이메일 또는 비밀번호가 맞지 않아요.";return}
+    try{if($("lSave").checked)localStorage.setItem(ID_KEY,$("lEmail").value.trim());else localStorage.removeItem(ID_KEY)}catch(e){}
+    try{if(window.PasswordCredential&&navigator.credentials?.store)await navigator.credentials.store(new PasswordCredential(e.target))}catch(e){}
     $("lPw").value="";closeM(lg);document.getElementById("news").scrollIntoView()});
   sb.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>setAdmin(session),0)});
   /* 이미지 줄이기: 휴대폰 사진도 가볍게 (긴 변 1600px, JPEG) */

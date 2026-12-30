@@ -309,6 +309,13 @@ button.ntitle{width:100%;font-family:inherit;cursor:pointer;text-align:left}
 .creds ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 .creds li{background:var(--card);border-radius:12px;padding:10px 14px;font-size:15px;color:var(--sub)}
 .creds li b{color:var(--ink)}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px}
+.medal{width:56px;height:70px;flex:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+.creds article.udt{background:linear-gradient(160deg,#0f2742,#06182c);border-color:#06182c;color:#fff}
+.creds article.udt h4{color:#fff}.creds article.udt p{color:#c9d6e4}.creds article.udt p strong{color:#ffd36b}
+.creds article.udt .rank{color:#fff}.creds article.udt .rank b{color:#ffd36b}
+.creds article.udt li{background:rgba(255,255,255,.08);color:#c9d6e4}.creds article.udt li b{color:#fff}
+.patch{height:72px;width:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
 .creds .rank{color:var(--ink);font-weight:700;font-size:15px}.creds .rank b{color:#c8303f;font-size:34px;font-weight:900;margin-right:6px;line-height:1.1}
 @media(max-width:860px){.about .top{grid-template-columns:minmax(0,1fr)}.about .top img{max-width:200px}.slogan,.creds{grid-template-columns:minmax(0,1fr)}.mission{grid-template-columns:minmax(0,1fr)}.mission svg{display:none}}
 
@@ -563,25 +570,25 @@ button.ntitle{width:100%;font-family:inherit;cursor:pointer;text-align:left}
       <h3>믿고 배울 수 있는 이유</h3>
       <div class="creds">
         <article>
-          <span class="badge" style="background:#0a63b8">SDI</span>
-          <p class="rank"><b>1위</b> 골드</p>
+          <div class="chead"><span class="badge" style="background:#0a63b8">SDI</span><svg class="medal" viewBox="0 0 64 80" role="img" aria-label="골드 메달"><defs><radialGradient id="mgold" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffe28a"/><stop offset=".55" stop-color="#e0a915"/><stop offset="1" stop-color="#a9740a"/></radialGradient></defs><path d="M14 0h14l8 26H22z" fill="#0a63b8"/><path d="M36 0h14l-8 26H28z" fill="#c8303f"/><circle cx="32" cy="50" r="24" fill="url(#mgold)" stroke="#a9740a" stroke-width="2"/><circle cx="32" cy="50" r="17" fill="none" stroke="#ffe28a" stroke-opacity=".8" stroke-width="1.5"/><text x="32" y="57" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="20" font-weight="900" fill="#3a2600" fill-opacity=".85">1</text></svg></div>
+          <p class="rank"><b>1위</b> 골드 메달</p>
           <h4>SDI 올해의 트레이너</h4>
           <p>세계적인 다이빙 교육단체 SDI(Scuba Diving International)에게서 받은 상이에요.</p>
           <ul><li><b>2024</b> · SDI 올해의 트레이너 1위 (골드)</li></ul>
         </article>
         <article>
-          <span class="badge" style="background:#1b2f5c">TDI</span>
-          <p class="rank"><b>3위</b> 브론즈</p>
+          <div class="chead"><span class="badge" style="background:#1b2f5c">TDI</span><svg class="medal" viewBox="0 0 64 80" role="img" aria-label="브론즈 메달"><defs><radialGradient id="mbronze" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f2c39a"/><stop offset=".55" stop-color="#c27a3e"/><stop offset="1" stop-color="#7d4419"/></radialGradient></defs><path d="M14 0h14l8 26H22z" fill="#0a63b8"/><path d="M36 0h14l-8 26H28z" fill="#c8303f"/><circle cx="32" cy="50" r="24" fill="url(#mbronze)" stroke="#7d4419" stroke-width="2"/><circle cx="32" cy="50" r="17" fill="none" stroke="#f2c39a" stroke-opacity=".8" stroke-width="1.5"/><text x="32" y="57" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="20" font-weight="900" fill="#3a2600" fill-opacity=".85">3</text></svg></div>
+          <p class="rank"><b>3위</b> 브론즈 메달</p>
           <h4>TDI 우수강사</h4>
           <p>테크니컬 다이빙 교육단체 TDI(Technical Diving International)에게서 받은 상이에요.</p>
           <ul><li><b>2023</b> · TDI 우수강사 3위 (브론즈)</li></ul>
         </article>
-        <article>
-          <span class="badge" style="background:#ff5b3a">UDT</span>
-          <p class="rank"><b>5년</b> 강사 활동</p>
-          <h4>해군특수전전단(UDT) 기술잠수 강사</h4>
-          <p>UDT 기술잠수 강사로 활동한 경험을 레크리에이션 다이빙 수업에도 그대로 담았어요.</p>
-          <ul><li><b>2019 · 2023 · 2024 · 2025 · 2026</b></li></ul>
+        <article class="udt">
+          <div class="chead"><img class="patch" src="img/udt-seal.webp" width="480" height="298" alt="해군특수전전단 UDT/SEAL 휘장"></div>
+          <p class="rank"><b>5년</b> 기술잠수 강사</p>
+          <h4>해군특수전전단(UDT/SEAL) 기술잠수 강사</h4>
+          <p><strong>대심도 기뢰 처리 작전</strong>을 위해 UDT 대원들의 잠수 훈련을 맡아 도왔어요. 깊은 바다에서 실제 작전을 준비하는 대원들을 가르친 강사에게 배워요.</p>
+          <ul><li><b>2019 · 2023 · 2024 · 2025 · 2026</b></li><li>대심도 기뢰 처리 작전 잠수 훈련 지원</li></ul>
         </article>
       </div>
     </div>

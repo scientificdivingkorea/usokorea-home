@@ -12,6 +12,7 @@ BLOG_ID = 'usokoea'
 RSS = f'https://rss.blog.naver.com/{BLOG_ID}.xml'
 OUT = pathlib.Path(__file__).resolve().parent.parent / 'blog.json'
 MAX = 12
+EXCLUDE = {'씨슐랭'}  # 홈페이지에 보이지 않을 블로그 카테고리 (다이빙과 관계없는 글)
 
 def text(s):
     s = re.sub(r'<[^>]+>', ' ', s or '')
@@ -40,6 +41,8 @@ for it in root.iter('item'):
     if not title or not link.startswith('https://blog.naver.com/'):
         continue
     link = re.sub(r'\?.*$', '', link)
+    if plain(it.findtext('category')) in EXCLUDE:
+        continue
     desc = it.findtext('description') or ''
     m = re.search(r'<img[^>]+src=["\']([^"\']+)', desc, flags=re.I)
     try:

@@ -43,7 +43,7 @@ HEAD = '''<meta name="description" content="인천 스쿠버다이빙 교육센�
 <meta name="apple-mobile-web-app-title" content="유에스오코리아">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"유에스오코리아 (USO KOREA)","description":"인천 스쿠버다이빙 교육센터 · SDI·TDI 교육과정","url":"https://scientificdivingkorea.github.io/usokorea-home/","logo":"https://scientificdivingkorea.github.io/usokorea-home/icons/icon-512.png","telephone":"+82-70-4239-5236","address":{"@type":"PostalAddress","streetAddress":"소래역서로2번길 23, 102호","addressLocality":"남동구","addressRegion":"인천광역시","addressCountry":"KR"},"sameAs":["https://www.instagram.com/uso_korea/","https://blog.naver.com/usokoea"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"유에스오코리아 (USO KOREA)","description":"인천 스쿠버다이빙 교육센터 · SDI·TDI 교육과정","url":"https://scientificdivingkorea.github.io/usokorea-home/","logo":"https://scientificdivingkorea.github.io/usokorea-home/icons/icon-512.png","telephone":"+82-70-4239-5236","address":{"@type":"PostalAddress","streetAddress":"소래역서로2번길 23, 102호","addressLocality":"남동구","addressRegion":"인천광역시","addressCountry":"KR"},"sameAs":["https://www.instagram.com/uso_korea/","https://blog.naver.com/usokoea","https://pf.kakao.com/_GeGgG"]}</script>
 '''
 rep('<title>유에스오코리아 홈페이지</title>\n', '<title>유에스오코리아 · 인천 스쿠버다이빙 교육센터 (SDI·TDI)</title>\n' + HEAD)
 

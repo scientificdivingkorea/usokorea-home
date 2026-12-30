@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="유에스오코리아">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"유에스오코리아 (USO KOREA)","description":"인천 스쿠버다이빙 교육센터 · SDI·TDI 교육과정","url":"https://scientificdivingkorea.github.io/usokorea-home/","logo":"https://scientificdivingkorea.github.io/usokorea-home/icons/icon-512.png","telephone":"+82-70-4239-5236","address":{"@type":"PostalAddress","streetAddress":"소래역서로2번길 23, 102호","addressLocality":"남동구","addressRegion":"인천광역시","addressCountry":"KR"},"sameAs":["https://www.instagram.com/uso_korea/","https://blog.naver.com/usokoea"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"유에스오코리아 (USO KOREA)","description":"인천 스쿠버다이빙 교육센터 · SDI·TDI 교육과정","url":"https://scientificdivingkorea.github.io/usokorea-home/","logo":"https://scientificdivingkorea.github.io/usokorea-home/icons/icon-512.png","telephone":"+82-70-4239-5236","address":{"@type":"PostalAddress","streetAddress":"소래역서로2번길 23, 102호","addressLocality":"남동구","addressRegion":"인천광역시","addressCountry":"KR"},"sameAs":["https://www.instagram.com/uso_korea/","https://blog.naver.com/usokoea","https://pf.kakao.com/_GeGgG"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -338,13 +338,33 @@ button.ntitle{width:100%;font-family:inherit;cursor:pointer;text-align:left}
 .ntxt h3{font-size:clamp(26px,3.2vw,36px);margin-top:12px;line-height:1.2}
 .ntxt p{margin-top:8px;opacity:.88}
 .nplay{position:absolute;left:50%;top:42%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(4,29,56,.85);display:grid;place-items:center}
-.nctl{position:absolute;top:18px;right:18px;z-index:2;display:flex;align-items:center;gap:4px;background:rgba(4,29,56,.55);border-radius:999px;padding:4px 4px 4px 16px;font-weight:500;color:#fff}
-.nctl b{font-weight:700}
+.nctl{position:absolute;top:14px;right:14px;z-index:2;display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.94);border:1px solid var(--line);box-shadow:0 4px 14px rgba(4,29,56,.12);border-radius:999px;padding:3px 3px 3px 14px;font-weight:500;color:var(--ink);font-size:15px}
+.nctl b{font-weight:700;color:var(--coral)}
 .nctl button,.narrow{width:44px;height:44px;border-radius:50%;border:0;background:rgba(4,29,56,.8);color:#fff;font-size:24px;cursor:pointer;display:grid;place-items:center}
 .narrow{position:absolute;top:calc(50% - 22px);z-index:2;background:#fff;color:var(--deep);box-shadow:0 4px 14px rgba(4,29,56,.25)}
 .narrow.p{left:-10px}.narrow.n{right:-10px}
 .ntitle{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px;background:#fff;color:#0c1b2b;border:1px solid var(--line);box-shadow:0 6px 20px rgba(4,29,56,.08);border-radius:20px;padding:20px 24px;text-decoration:none;font-weight:900;font-size:clamp(18px,2.2vw,22px)}
-.ntitle svg{flex:none}
+.ntitle svg{flex:none;color:var(--sea)}
+.ntitle .tt{display:flex;align-items:center;gap:10px;min-width:0}
+.ttag{flex:none;font-size:13px;font-weight:700;color:#fff;background:var(--sea);border-radius:999px;padding:3px 10px}
+#ntitleText{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ncard.photo{background:#fff;border:1px solid var(--line);color:var(--ink);box-shadow:0 10px 30px rgba(4,29,56,.08)}
+.ncard.photo .nimg{position:absolute;inset:0;background:#fff;display:block}
+.ncard.photo .nimg img{width:100%;height:100%;object-fit:contain;display:block}
+.ncard.photo .ntxt{display:none}
+.ncard.photo .ntag{background:var(--tint);color:var(--sea)}
+.nmeta{display:block;margin-top:14px;font-size:14px;color:var(--sub)}
+.nmore{display:inline-block;margin-top:22px;font-weight:700;color:var(--sea)}
+@media(min-width:760px){
+  .ncard.photo{display:grid;grid-template-columns:35% minmax(0,1fr)}
+  .ncard.photo .nimg{position:relative;inset:auto;height:100%;min-height:0;border-right:1px solid var(--line);background:var(--card)}
+  .ncard.photo .nimg img{position:absolute;inset:0}
+  .ncard.photo .ntxt{display:flex;flex-direction:column;justify-content:center;position:static;background:none;padding:48px 56px}
+  .ncard.photo .ntxt h3{color:var(--ink)}
+  .ncard.photo .ntxt p{color:var(--sub);opacity:1;font-size:18px}
+  .ncard.photo .ntxt .nmore,.ncard.photo .ntxt .ntag{align-self:flex-start}
+  .ntitle{display:none!important}
+}
 .news .sample{color:var(--sub)}
 @media(min-width:760px){.ncard{aspect-ratio:16/7;max-height:560px}.ntxt{padding:40px 48px}}
 @media(max-width:759px){.narrow{display:none}}
@@ -399,7 +419,7 @@ button.ntitle{width:100%;font-family:inherit;cursor:pointer;text-align:left}
       <button class="narrow p" id="nprev" aria-label="이전 소식">‹</button>
       <button class="narrow n" id="nnext" aria-label="다음 소식">›</button>
     </div>
-    <button class="ntitle" id="ntitle" type="button"><span id="ntitleText"></span><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 14h20M17 7l7 7-7 7"/></svg></button>
+    <button class="ntitle" id="ntitle" type="button"><span class="tt"><span class="ttag" id="ntitleTag"></span><span id="ntitleText"></span></span><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 14h20M17 7l7 7-7 7"/></svg></button>
   </div>
 </section>
 
@@ -721,7 +741,7 @@ button.ntitle{width:100%;font-family:inherit;cursor:pointer;text-align:left}
     <div>
       <b>상담 문의</b>
       <p>전화 <a href="tel:070-4239-5236">070-4239-5236</a></p>
-      <p>카카오톡 채널 @유에스오코리아</p>
+      <p>카카오톡 채널 <a href="https://pf.kakao.com/_GeGgG" rel="noopener">@유에스오코리아</a></p>
       <p>운영시간 10:00~18:00</p>
     </div>
     <div>
@@ -738,7 +758,7 @@ button.ntitle{width:100%;font-family:inherit;cursor:pointer;text-align:left}
 <div class="fab"><a href="#contact">상담<br>신청</a><a href="#contact">개강<br>알림</a></div>
 <nav class="bar" aria-label="빠른 상담">
   <a href="tel:070-4239-5236"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg>전화 상담</a>
-  <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4C7 4 3 7 3 11c0 2.6 1.7 4.8 4.3 6L6.5 20l3.8-2.3c.6.1 1.1.1 1.7.1 5 0 9-3 9-7s-4-6.8-9-6.8z"/></svg>카톡 상담</a>
+  <a href="https://pf.kakao.com/_GeGgG/chat" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4C7 4 3 7 3 11c0 2.6 1.7 4.8 4.3 6L6.5 20l3.8-2.3c.6.1 1.1.1 1.7.1 5 0 9-3 9-7s-4-6.8-9-6.8z"/></svg>카톡 상담</a>
   <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg>수강 신청</a>
 </nav>
 
@@ -986,7 +1006,9 @@ const imgUrl=p=>p.imgs?.[0]?.url||"";
 const catName=k=>(NCATS.find(c=>c[0]===k)||["","소식"])[1];
 const visible=()=>posts.filter(p=>ncat==="all"||p.cat===ncat).sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||String(b.date).localeCompare(String(a.date))||(b.createdAt||0)-(a.createdAt||0));
 const tabsHtml=()=>NCATS.map(([k,t])=>`<button role="tab" data-nc="${k}" aria-selected="${k===ncat}">${t}</button>`).join("");
-const ncard=p=>{const st=CATSTYLE[p.cat]||CATSTYLE.edu,u=imgUrl(p);return `<button type="button" class="ncard" data-pid="${esc(p.id)}" style="--a:${st.a};--b:${st.b}" aria-label="${esc(p.title)}">${u?`<img src="${esc(u)}" alt="">`:ART[st.art]}${p.pinned?'<span class="pin">고정</span>':""}<div class="ntxt"><span class="ntag">${esc(catName(p.cat))}</span><h3>${esc(p.title)}</h3><p>${esc(p.sub||fmtDate(p.date))}</p></div></button>`};
+const ncard=p=>{const st=CATSTYLE[p.cat]||CATSTYLE.edu,u=imgUrl(p);
+  if(u)return `<button type="button" class="ncard photo" data-pid="${esc(p.id)}" aria-label="${esc(p.title)}"><span class="nimg"><img src="${esc(u)}" alt=""></span>${p.pinned?'<span class="pin">고정</span>':""}<div class="ntxt"><span class="ntag">${esc(catName(p.cat))}</span><h3>${esc(p.title)}</h3>${p.sub?`<p>${esc(p.sub)}</p>`:""}<span class="nmeta">${esc(fmtDate(p.date))}${(p.imgs||[]).length>1?` · 사진 ${p.imgs.length}장`:""}</span><span class="nmore">자세히 보기 →</span></div></button>`;
+  return `<button type="button" class="ncard" data-pid="${esc(p.id)}" style="--a:${st.a};--b:${st.b}" aria-label="${esc(p.title)}">${ART[st.art]}${p.pinned?'<span class="pin">고정</span>':""}<div class="ntxt"><span class="ntag">${esc(catName(p.cat))}</span><h3>${esc(p.title)}</h3><p>${esc(p.sub||fmtDate(p.date))}</p></div></button>`};
 const drawNews=()=>{
   $("ntabs").innerHTML=tabsHtml();$("ntabs2").innerHTML=tabsHtml();
   const v=visible();
@@ -999,7 +1021,7 @@ const drawNews=()=>{
   $("nlist").innerHTML=v.length?v.map(p=>`<li><button type="button" data-pid="${esc(p.id)}"><span class="c">${esc((CATSTYLE[p.cat]||CATSTYLE.edu).tag)}</span><b>${p.pinned?"[고정] ":""}${esc(p.title)}</b><span class="d">${esc(fmtDate(p.date))}</span></button></li>`).join(""):`<li class="none">등록된 글이 없어요.</li>`;
   nt.scrollLeft=0;setN(0);
 };
-const setN=i=>{const v=visible();ni=Math.max(0,Math.min(i,v.length-1));if(!v.length)return;$("ncount").innerHTML=`<b>${ni+1}</b> / ${v.length}`;$("ntitleText").textContent=v[ni].title;$("ntitle").dataset.pid=v[ni].id};
+const setN=i=>{const v=visible();ni=Math.max(0,Math.min(i,v.length-1));if(!v.length)return;$("ncount").innerHTML=`<b>${ni+1}</b> / ${v.length}`;$("ntitleText").textContent=v[ni].title;$("ntitleTag").textContent=catName(v[ni].cat);$("ntitle").dataset.pid=v[ni].id};
 const goN=i=>{const v=visible();if(v.length<2)return;i=(i+v.length)%v.length;const c=nt.children[i];nt.scrollTo({left:c.offsetLeft-nt.offsetLeft,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
 let nraf=0;
 nt.addEventListener("scroll",()=>{cancelAnimationFrame(nraf);nraf=requestAnimationFrame(()=>{const c=nt.children[0];if(!c)return;const w=c.offsetWidth+16;setN(nt.scrollLeft+nt.clientWidth>=nt.scrollWidth-4?visible().length-1:Math.round(nt.scrollLeft/w))})});

@@ -180,6 +180,20 @@ header nav a:hover{background:var(--card);color:var(--sea)}
 .src{font-size:13px;color:var(--sub);margin-top:24px}
 @media(max-width:760px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* info: 수강료·교육 장소·반 운영 */
+.icards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.icards article{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;display:grid;align-content:start;gap:14px}
+.icards h3{font-size:20px}
+.price{margin:0;display:grid;gap:10px}
+.price div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.price dt{font-weight:700}.price dd{margin:0;color:var(--sub)}
+.price dd b{color:var(--coral);font-size:26px;font-weight:900}
+.pools,.classes{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pools li,.classes li{background:var(--card);border-radius:14px;padding:12px 16px;display:grid;gap:2px}
+.pools span,.classes span{font-size:14px;color:var(--sub)}
+.inote{font-size:14px;color:var(--sub)}
+@media(max-width:860px){.icards{grid-template-columns:minmax(0,1fr)}}
+
 /* blog */
 .blogsec{background:var(--tint)}
 .bhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
@@ -401,6 +415,7 @@ button.ntitle{width:100%;font-family:inherit;cursor:pointer;text-align:left}
 @media(max-width:980px){.fab{bottom:80px}.fab a{width:64px;height:64px;font-size:14px}}
 
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "인천에서 스쿠버다이빙 강습비용은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "오픈워터 자격증은 50만 원부터, 체험 다이빙은 5만 원부터예요. 교재, 자격증 발급비, 장비 대여 포함 여부는 과정별로 달라서 상담 때 함께 안내해 드려요."}}, {"@type": "Question", "name": "풀장 교육은 어디서 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "인천의 LNG 송도 잠수풀과 문학 박태환 수영장 잠수풀에서 해요. 풀장에서 기술을 충분히 익힌 뒤 바다로 나가요."}}, {"@type": "Question", "name": "평일이나 주말에만 배울 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "평일반(화·목, 오전·오후), 주말반(오전·오후), 원하는 날짜에 맞추는 자유일정반이 있어요."}}, {"@type": "Question", "name": "수영을 잘 못해도 배울 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "스쿠버 체험 프로그램은 편안하게 수영할 수 있는 정도면 참가할 수 있어요. 수영이 걱정된다면 수영장 실습에서 강사가 물에 익숙해지는 것부터 도와드려요. 상담 때 수영 경험을 알려주세요."}}, {"@type": "Question", "name": "몇 살부터 배울 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "SDI 기준으로 스쿠버 체험과 오픈워터는 부모 동의가 있으면 만 10세부터 가능해요. 만 10~14세는 주니어 오픈워터 다이버로 인증되고, 만 15세가 되면 오픈워터 다이버로 바꿀 수 있어요. 드라이슈트는 만 12세, 사이드마운트는 만 15세, 아이스 다이버는 만 18세부터예요."}}, {"@type": "Question", "name": "오픈워터를 따면 어디까지 다이빙할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "교육받은 환경과 비슷한 바다에서 최대 18m까지, 같은 등급 이상의 버디와 함께 다이빙할 수 있어요. 더 깊이 들어가려면 딥 다이버 과정(최대 40m)을 들으면 돼요."}}, {"@type": "Question", "name": "어드밴스드 어드벤처와 어드밴스드 다이버는 뭐가 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "어드밴스드 어드벤처 다이버는 스페셜티 5가지를 한 번씩 경험하는 교육 과정이에요. 어드밴스드 다이버는 스페셜티 4개 과정을 수료하고 다이빙 25회를 쌓으면 별도 교육 없이 신청하는 등급이에요."}}, {"@type": "Question", "name": "다른 단체 자격증이 있어도 스페셜티를 들을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "대부분의 SDI 스페셜티는 오픈워터 다이버 또는 동등 자격이면 수강할 수 있어요. 가지고 계신 자격증을 상담 때 알려주세요."}}, {"@type": "Question", "name": "테크니컬 다이빙은 언제부터 배울 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "TDI 인트로텍과 어드밴스드 나이트록스는 다이빙 로그 25회가 있으면 시작할 수 있어요(부모 동의 시 만 15세부터). 감압절차는 만 18세 이상, 어드밴스드 어드벤처 이상, 로그 25회가 필요해요. 익스텐디드 레인지와 트라이믹스는 어드밴스드 나이트록스와 감압절차를 마치고 로그 100회가 있어야 해요."}}, {"@type": "Question", "name": "SDI 컴퓨터 나이트록스와 TDI 나이트록스는 뭐가 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "둘 다 산소 22~40% 나이트록스로 감압 없는 다이빙을 하는 입문 과정이에요. SDI 과정은 부모 동의 시 만 10세부터, TDI 과정은 만 15세부터 들을 수 있어요. TDI 과정을 마치면 TDI 어드밴스드 나이트록스로 이어서 배울 수 있어요."}}, {"@type": "Question", "name": "장비가 없어도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "교육에 필요한 기본 스쿠버 장비는 대여할 수 있어요. 대여 범위와 비용은 과정별로 상담 때 안내해 드려요."}}]}</script>
 </head>
 <body>
 
@@ -568,14 +583,15 @@ button.ntitle{width:100%;font-family:inherit;cursor:pointer;text-align:left}
       </div>
     </div>
     <div class="open-card">
-      <small>다음 정규 개강</small>
-      <strong>1월 9일(토)</strong>
+      <small>오픈워터 자격증 강습</small>
+      <strong>50만 원부터</strong>
       <ul>
-        <li><span>오픈 워터 스쿠버 다이버</span><span>주말반</span></li>
-        <li><span>스쿠버 체험 프로그램</span><span>매주 토·일</span></li>
-        <li><span>어드밴스드 어드벤처 다이버</span><span>1월 23일</span></li>
+        <li><span>체험 다이빙</span><span>5만 원부터</span></li>
+        <li><span>평일반 (화·목)</span><span>오전 · 오후</span></li>
+        <li><span>주말반</span><span>오전 · 오후</span></li>
+        <li><span>자유일정반</span><span>일정 맞춤</span></li>
       </ul>
-      <p class="note">예시 일정입니다. 실제 개강일로 바꿔 주세요.</p>
+      <p class="note">풀장: LNG 송도 잠수풀 · 문학 박태환 수영장 잠수풀<br><a href="#info" style="color:var(--sea);font-weight:700">수강료·교육 장소 자세히 →</a></p>
     </div>
   </div>
   <div class="feat">
@@ -700,6 +716,42 @@ button.ntitle{width:100%;font-family:inherit;cursor:pointer;text-align:left}
   </div>
 </section>
 
+<section class="band info" id="info" aria-labelledby="infoTitle">
+  <div class="wrap">
+    <h2 id="infoTitle">수강료 · 교육 장소 · 반 운영</h2>
+    <p class="lead">인천 스쿠버다이빙 강습비용과 풀장, 수업 일정을 한눈에 확인하세요.</p>
+    <div class="icards">
+      <article>
+        <h3>수강료</h3>
+        <dl class="price">
+          <div><dt>오픈워터 자격증</dt><dd><b>50만 원</b>부터</dd></div>
+          <div><dt>체험 다이빙</dt><dd><b>5만 원</b>부터</dd></div>
+          <div><dt>그 밖의 과정</dt><dd>상담 시 안내</dd></div>
+        </dl>
+        <p class="inote">교재, 자격증 발급비, 장비 대여 포함 여부는 과정별로 달라요. 상담 때 함께 안내해 드려요.</p>
+      </article>
+      <article>
+        <h3>풀장 교육 장소</h3>
+        <ul class="pools">
+          <li><b>LNG 송도 잠수풀</b><span>인천 연수구 송도</span></li>
+          <li><b>문학 박태환 수영장 잠수풀</b><span>인천 미추홀구 문학</span></li>
+        </ul>
+        <p class="inote">풀장에서 호흡, 장비 사용, 중성부력, 비상 기술을 충분히 연습한 뒤 바다로 나가요.</p>
+      </article>
+      <article>
+        <h3>반 운영</h3>
+        <ul class="classes">
+          <li><b>평일반</b><span>화·목 정규반 · 오전 / 오후</span></li>
+          <li><b>주말반</b><span>오전 / 오후</span></li>
+          <li><b>자유일정반</b><span>원하는 날짜에 맞춰 일정 조율</span></li>
+        </ul>
+        <p class="inote">직장인, 학생도 일정에 맞춰 배울 수 있어요.</p>
+      </article>
+    </div>
+    <div class="cdo" style="margin-top:24px"><a class="btn c" href="#contact">수강 상담 신청</a><a class="btn o" href="tel:070-4239-5236">070-4239-5236 전화하기</a></div>
+  </div>
+</section>
+
 <section class="band" id="results" aria-labelledby="numTitle">
   <div class="wrap">
     <h2 id="numTitle">숫자로 보는 SDI 교육 기준</h2>
@@ -800,7 +852,7 @@ const menu=[
   ["USO 소식",[["교육 소식","#news","","edu"],["투어 소식","#news","","tour"],["장비 소식","#news","","gear"]]],
   ["USO 소개",[["센터 소개","#about"],["슬로건과 교육 목표","#about"],["수상·강사 이력","#about"],["제대로 배워야 하는 이유","#why"],["블로그","https://blog.naver.com/usokoea"]]],
   ["교육시스템",[["단계별 맞춤 교육","#system"],["이론·이러닝 교육","#system"],["수영장·제한수역 실습","#system"],["해양 실습과 사후관리","#system"]]],
-  ["교육과정",[["입문 과정","#courses","entry"],["핵심 과정","#courses","core"],["스페셜티 과정","#courses","spec"],["테크니컬 과정 (TDI)","#courses","tech"],["교육 로드맵","#roadmap"],["상담 및 수강신청","#contact"]]],
+  ["교육과정",[["입문 과정","#courses","entry"],["핵심 과정","#courses","core"],["스페셜티 과정","#courses","spec"],["테크니컬 과정 (TDI)","#courses","tech"],["교육 로드맵","#roadmap"],["수강료·교육 장소","#info"],["상담 및 수강신청","#contact"]]],
   ["교육 성과",[["SDI 교육 기준","#results"],["블로그 이야기","#blog"]]],
   ["고객센터",[["자주 묻는 질문","#faq"],["상담 신청","#contact"]]]
 ];
@@ -815,7 +867,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setSide(false)});
 /* system tabs */
 const sys=[
   ["이론 교육","현재 실력을 확인하고 필요한 지식부터 채웁니다.",["SDI 매뉴얼 또는 이러닝으로 이론 학습","복습 문제로 이해도 확인","다이브 컴퓨터 사용법과 다이빙 계획 세우기","강사와 1:1로 궁금한 점 정리"]],
-  ["수영장·제한수역","바다에 나가기 전, 안전한 곳에서 기술을 몸에 익힙니다.",["장비 착용과 점검 연습","부력 조절과 상승·하강 연습","마스크 물 빼기, 호흡기 되찾기 등 기본 기술","비상 상황 대처 연습"]],
+  ["수영장·제한수역","바다에 나가기 전, LNG 송도 잠수풀과 문학 박태환 수영장 잠수풀에서 기술을 몸에 익힙니다.",["장비 착용과 점검 연습","부력 조절과 상승·하강 연습","마스크 물 빼기, 호흡기 되찾기 등 기본 기술","비상 상황 대처 연습"]],
   ["해양 실습·사후관리","실제 바다에서 다이빙하고, 다음 단계까지 함께 계획합니다.",["과정별 SDI 수심 기준 안에서 개방수역 다이빙","매 다이빙 브리핑과 디브리핑","로그북 작성과 강사 서명","다음 과정과 펀다이빙 일정 안내"]]
 ];
 let si=0;
@@ -993,6 +1045,7 @@ const cats=[["entry","입문 과정"],["core","핵심 과정"],["spec","스페�
 let cc="entry",cid="discovery";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const li=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+const PRICE={ow:"50만 원부터",discovery:"5만 원부터"};
 const drawC=()=>{
   $("cat").innerHTML=cats.map(([k,t])=>`<button role="tab" data-k="${k}" aria-selected="${k===cc}">${t} <small style="opacity:.6">${C.filter(c=>c.cat===k).length}</small></button>`).join("");
   $("reqnote").hidden=cc!=="spec";
@@ -1005,7 +1058,7 @@ const drawC=()=>{
     <tr><th>교육 구성</th><td>${li(c.how)}</td></tr>
     <tr><th>개방수역 인원</th><td>${esc(c.ratio)}</td></tr>
     <tr><th>수료 후</th><td>${li(c.after)}</td></tr>
-    <tr><th>수강료</th><td>상담 시 안내 (교재, 장비 대여, 입장료 포함 여부 함께 안내)</td></tr>
+    <tr><th>수강료</th><td>${PRICE[c.id]?`<b style="color:var(--coral)">${PRICE[c.id]}</b> · `:""}${PRICE[c.id]?"교재, 자격증 발급비, 장비 대여 포함 여부는 상담 때 안내":"상담 시 안내 (교재, 장비 대여, 입장료 포함 여부 함께 안내)"}</td></tr>
    </tbody></table>
    <div class="cdo"><a class="btn c" href="#contact" data-apply="${c.id}">이 과정 상담 신청</a><a class="btn o" href="#roadmap">로드맵 보기</a></div>`;
 };
@@ -1226,6 +1279,9 @@ for(const r of ["road","road2"])$(r).addEventListener("click",e=>{const a=e.targ
 
 /* faq */
 const faq=[
+ ["인천에서 스쿠버다이빙 강습비용은 얼마인가요?","오픈워터 자격증은 50만 원부터, 체험 다이빙은 5만 원부터예요. 교재, 자격증 발급비, 장비 대여 포함 여부는 과정별로 달라서 상담 때 함께 안내해 드려요."],
+ ["풀장 교육은 어디서 하나요?","인천의 LNG 송도 잠수풀과 문학 박태환 수영장 잠수풀에서 해요. 풀장에서 기술을 충분히 익힌 뒤 바다로 나가요."],
+ ["평일이나 주말에만 배울 수 있나요?","평일반(화·목, 오전·오후), 주말반(오전·오후), 원하는 날짜에 맞추는 자유일정반이 있어요."],
  ["수영을 잘 못해도 배울 수 있나요?","스쿠버 체험 프로그램은 편안하게 수영할 수 있는 정도면 참가할 수 있어요. 수영이 걱정된다면 수영장 실습에서 강사가 물에 익숙해지는 것부터 도와드려요. 상담 때 수영 경험을 알려주세요."],
  ["몇 살부터 배울 수 있나요?","SDI 기준으로 스쿠버 체험과 오픈워터는 부모 동의가 있으면 만 10세부터 가능해요. 만 10~14세는 주니어 오픈워터 다이버로 인증되고, 만 15세가 되면 오픈워터 다이버로 바꿀 수 있어요. 드라이슈트는 만 12세, 사이드마운트는 만 15세, 아이스 다이버는 만 18세부터예요."],
  ["오픈워터를 따면 어디까지 다이빙할 수 있나요?","교육받은 환경과 비슷한 바다에서 최대 18m까지, 같은 등급 이상의 버디와 함께 다이빙할 수 있어요. 더 깊이 들어가려면 딥 다이버 과정(최대 40m)을 들으면 돼요."],

@@ -85,6 +85,15 @@ rep('<a href="https://www.instagram.com/uso_korea/" rel="noopener">인스타그�
     '<a href="https://www.instagram.com/uso_korea/" rel="noopener">인스타그램</a><a href="#admin" id="aLink">관리자 로그인</a>')
 rep('.nadmin{margin-left:auto}', '.nadmin{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.nout-msg{font-size:13px;color:#c0331a}.lnote{margin-top:12px;font-size:13px;color:var(--sub);line-height:1.6}')
 
+# 4-1) 자주 묻는 질문 → 검색엔진용 FAQ 구조화 데이터
+import json as _json
+_m = re.search(r'const faq=\[(.*?)\n\];', s, flags=re.S)
+if _m:
+    _qa = re.findall(r'\["([^"]+)","([^"]+)"\]', _m.group(1))
+    _ld = {"@context": "https://schema.org", "@type": "FAQPage",
+           "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _qa]}
+    s = s.replace('</head>', '<script type="application/ld+json">' + _json.dumps(_ld, ensure_ascii=False).replace('<', '\\u003c') + '</script>\n</head>', 1)
+
 # 5) 스크립트 파일: 설정·Supabase·웹앱
 i = s.index('const NCATS'); j = s.rfind('<script>', 0, i)
 s = s[:j] + '<script src="config.js"></script>\n<script src="vendor/supabase.js"></script>\n' + s[j:]

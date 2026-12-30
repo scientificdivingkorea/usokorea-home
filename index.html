@@ -180,12 +180,31 @@ header nav a:hover{background:var(--card);color:var(--sea)}
 .src{font-size:13px;color:var(--sub);margin-top:24px}
 @media(max-width:760px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* reviews placeholder */
-.rev{background:var(--tint)}
-.revbox{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:32px;align-items:center}
-.revempty{border:2px dashed var(--line);border-radius:24px;padding:32px;text-align:center;color:var(--sub);background:var(--bg)}
-.revempty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
-@media(max-width:760px){.revbox{grid-template-columns:minmax(0,1fr)}}
+/* blog */
+.blogsec{background:var(--tint)}
+.bhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.bwrap{position:relative;margin-top:28px}
+.btrack{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 18px;cursor:grab;outline:none}
+.btrack::-webkit-scrollbar{display:none}
+.btrack.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.btrack.drag a{pointer-events:none}
+.btrack:focus-visible{outline:3px solid var(--coral);outline-offset:4px;border-radius:20px}
+.bcard{flex:0 0 min(78%,300px);scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;color:var(--ink);text-decoration:none;display:flex;flex-direction:column;box-shadow:0 6px 18px rgba(4,29,56,.06);transition:transform .15s}
+.bcard:hover{transform:translateY(-3px)}
+.bthumb{aspect-ratio:4/3;background:linear-gradient(160deg,#0b78c9,#06315e);display:grid;place-items:center;overflow:hidden}
+.bthumb img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none}
+.bthumb svg{width:40%;opacity:.9}
+.bbody{padding:16px 18px 18px;display:grid;gap:8px;flex:1;align-content:start}
+.bcat{justify-self:start;font-size:12px;font-weight:700;color:#028a3e;background:#e7f8ee;border-radius:999px;padding:3px 10px}
+.bcard h3{font-size:17px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bcard p{font-size:14px;color:var(--sub);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bdate{font-size:13px;color:var(--sub);margin-top:auto}
+.bmore{flex:0 0 min(78%,300px);scroll-snap-align:start;border:2px dashed #9fd9b6;border-radius:20px;display:grid;place-items:center;text-align:center;padding:24px;color:#028a3e;font-weight:700;text-decoration:none;background:#fff;min-height:300px}
+.bmore b{display:block;font-size:20px;margin-bottom:6px;color:var(--ink)}
+.barrow{position:absolute;top:calc(50% - 40px);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--deep);font-size:24px;box-shadow:0 4px 14px rgba(4,29,56,.2);cursor:pointer}
+.barrow.p{left:-12px}.barrow.n{right:-12px}
+.btn.nv{background:#03c75a;color:#fff}
+@media(max-width:759px){.barrow{display:none}}
 
 /* faq */
 .faq{margin-top:32px;border-top:2px solid var(--ink)}
@@ -695,15 +714,19 @@ button.ntitle{width:100%;font-family:inherit;cursor:pointer;text-align:left}
   </div>
 </section>
 
-<section class="band rev" id="reviews" aria-labelledby="revTitle">
+<section class="band blogsec" id="blog" aria-labelledby="blogTitle">
   <div class="wrap">
-    <h2 id="revTitle">수강 후기와 수중 영상</h2>
-    <div class="revbox">
-      <div class="revempty"><b>실제 수강 후기를 넣을 자리예요</b>교육생 동의를 받은 후기와 사진이 모이면 이곳에 카드로 보여드려요.</div>
+    <div class="bhead">
       <div>
-        <p class="lead" style="margin-top:0">유에스오코리아의 '미확인 수중 물체' 시리즈와 교육 현장 영상은 인스타그램에서 볼 수 있어요.</p>
-        <p style="margin-top:20px"><a class="btn c" href="https://www.instagram.com/uso_korea/" rel="noopener">인스타그램 @uso_korea</a></p>
+        <h2 id="blogTitle">USO 블로그 이야기</h2>
+        <p class="lead">교육 현장, 투어, 다이빙 팁을 네이버 블로그에 기록하고 있어요. 옆으로 넘겨 보세요.</p>
       </div>
+      <a class="btn nv" href="https://blog.naver.com/usokoea" rel="noopener">블로그 전체 보기 ↗</a>
+    </div>
+    <div class="bwrap">
+      <div class="btrack" id="btrack" tabindex="0" aria-label="네이버 블로그 최신 글"></div>
+      <button class="barrow p" id="bprev" type="button" aria-label="이전 글">‹</button>
+      <button class="barrow n" id="bnext" type="button" aria-label="다음 글">›</button>
     </div>
   </div>
 </section>
@@ -778,7 +801,7 @@ const menu=[
   ["USO 소개",[["센터 소개","#about"],["슬로건과 교육 목표","#about"],["수상·강사 이력","#about"],["제대로 배워야 하는 이유","#why"],["블로그","https://blog.naver.com/usokoea"]]],
   ["교육시스템",[["단계별 맞춤 교육","#system"],["이론·이러닝 교육","#system"],["수영장·제한수역 실습","#system"],["해양 실습과 사후관리","#system"]]],
   ["교육과정",[["입문 과정","#courses","entry"],["핵심 과정","#courses","core"],["스페셜티 과정","#courses","spec"],["테크니컬 과정 (TDI)","#courses","tech"],["교육 로드맵","#roadmap"],["상담 및 수강신청","#contact"]]],
-  ["교육 성과",[["SDI 교육 기준","#results"],["수강 후기","#reviews"],["수중 영상","#reviews"]]],
+  ["교육 성과",[["SDI 교육 기준","#results"],["블로그 이야기","#blog"]]],
   ["고객센터",[["자주 묻는 질문","#faq"],["상담 신청","#contact"]]]
 ];
 const $=id=>document.getElementById(id);
@@ -1168,6 +1191,31 @@ startAuto();
   await load();
   addEventListener("online",load);
 })();
+
+/* 블로그: blog.json (GitHub Actions가 1시간마다 네이버 블로그 RSS로 갱신) */
+{
+  const bt=$("btrack"),BLOG="https://blog.naver.com/usokoea";
+  const pen=`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="48" height="44" rx="8" fill="#fff" opacity=".2"/><path d="M18 24h28M18 32h28M18 40h16" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>`;
+  const more=`<a class="bmore" href="${BLOG}" rel="noopener"><span><b>더 많은 이야기</b>네이버 블로그에서 보기 ↗</span></a>`;
+  const fmt=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||"")?d.replace(/-/g,"."):"";
+  const card=p=>{const img=typeof p.img==="string"&&p.img.startsWith("https://")?p.img:"";
+    return `<a class="bcard" href="${esc(p.link)}" rel="noopener" draggable="false"><div class="bthumb">${img?`<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" draggable="false">`:pen}</div><div class="bbody">${p.category?`<span class="bcat">${esc(p.category)}</span>`:""}<h3>${esc(p.title)}</h3>${p.summary?`<p>${esc(p.summary)}</p>`:""}<span class="bdate">${esc(fmt(p.date))}</span></div></a>`};
+  const draw=list=>{bt.innerHTML=list.map(card).join("")+more;
+    bt.querySelectorAll(".bthumb img").forEach(im=>im.addEventListener("error",()=>{im.parentNode.innerHTML=pen},{once:true}))};
+  draw([]);
+  fetch("blog.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>{
+    const list=(d&&Array.isArray(d.posts)?d.posts:[]).filter(p=>p&&typeof p.title==="string"&&typeof p.link==="string"&&p.link.startsWith("https://blog.naver.com/"));
+    draw(list)}).catch(()=>{});
+  const step=()=>{const c=bt.querySelector("a");return c?c.offsetWidth+16:300};
+  $("bprev").addEventListener("click",()=>bt.scrollBy({left:-step(),behavior:"smooth"}));
+  $("bnext").addEventListener("click",()=>bt.scrollBy({left:step(),behavior:"smooth"}));
+  /* 마우스로 끌어서 넘기기 (휴대폰은 손가락으로 바로 밀면 돼요) */
+  let sx=0,sl=0,down=false,moved=false;
+  bt.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button)return;down=true;moved=false;sx=e.clientX;sl=bt.scrollLeft});
+  addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-sx;if(!moved&&Math.abs(dx)>5){moved=true;bt.classList.add("drag")}if(moved)bt.scrollLeft=sl-dx});
+  addEventListener("pointerup",()=>{if(!down)return;down=false;if(moved){bt.classList.remove("drag");const w=step();bt.scrollTo({left:Math.round(bt.scrollLeft/w)*w,behavior:"smooth"})}});
+  bt.addEventListener("click",e=>{if(moved){e.preventDefault();moved=false}},true);
+}
 
 /* roadmap */
 const road=[["discovery","체험","스쿠버 체험","약 2시간"],["ow","OW","오픈 워터","다이빙 4회"],["aad","AAD","어드밴스드 어드벤처","다이빙 5회"],["adv","ADV","어드밴스드","스페셜티 4개 · 25회"],["rescue","RD","구조 다이버","권장 12시간"],["msd","MSD","마스터 스쿠버","구조 + 50회"]];

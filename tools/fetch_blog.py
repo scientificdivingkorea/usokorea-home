@@ -12,7 +12,8 @@ BLOG_ID = 'usokoea'
 RSS = f'https://rss.blog.naver.com/{BLOG_ID}.xml'
 OUT = pathlib.Path(__file__).resolve().parent.parent / 'blog.json'
 MAX = 12
-EXCLUDE = {'씨슐랭'}  # 홈페이지에 보이지 않을 블로그 카테고리 (다이빙과 관계없는 글)
+EXCLUDE = {'씨슐랭', '리뷰', '여행'}  # 홈페이지에 보이지 않을 블로그 카테고리 (다이빙과 관계없는 글)
+EXCLUDE_TITLE = ('마이 블로그 리포트',)  # 제목에 이 말이 들어간 글도 빼요 (네이버 자동 글)
 
 def text(s):
     s = re.sub(r'<[^>]+>', ' ', s or '')
@@ -42,6 +43,8 @@ for it in root.iter('item'):
         continue
     link = re.sub(r'\?.*$', '', link)
     if plain(it.findtext('category')) in EXCLUDE:
+        continue
+    if any(w in plain(it.findtext('title')) for w in EXCLUDE_TITLE):
         continue
     desc = it.findtext('description') or ''
     m = re.search(r'<img[^>]+src=["\']([^"\']+)', desc, flags=re.I)

@@ -181,6 +181,13 @@ header nav a:hover{background:var(--card);color:var(--sea)}
 .inote{font-size:14px;color:var(--sub)}
 @media(max-width:860px){.icards{grid-template-columns:minmax(0,1fr)}}
 
+/* 오픈워터 반별 카드뉴스 */
+.owsum{margin-top:14px;font-weight:700;color:var(--sub)}
+.owsum b{color:var(--coral)}
+.owtrack a{flex:0 0 min(82%,340px);scroll-snap-align:start;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 6px 18px rgba(4,29,56,.08);background:#fff;display:block}
+.owtrack img{display:block;width:100%;height:auto;-webkit-user-drag:none}
+.owsec .cdo{margin-top:8px}
+
 /* blog */
 .blogsec{background:var(--tint)}
 .bhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
@@ -714,14 +721,29 @@ button.ntitle{width:100%;font-family:inherit;cursor:pointer;text-align:left}
       <article>
         <h3>반 운영</h3>
         <ul class="classes">
-          <li><b>평일반</b><span>화·목 정규반 · 오전 / 오후</span></li>
-          <li><b>주말반</b><span>오전 / 오후</span></li>
-          <li><b>자유일정반</b><span>원하는 날짜에 맞춰 일정 조율</span></li>
+          <li><b>평일반 · 50만 원</b><span>화·목 정규반 · 오전 / 오후</span></li>
+          <li><b>주말반 · 55만 원</b><span>매월 1·3주 개강 · 오전 / 오후</span></li>
+          <li><b>자유일정반 · 60만 원</b><span>원하는 날짜에 맞춰 일정 조율</span></li>
         </ul>
-        <p class="inote">직장인, 학생도 일정에 맞춰 배울 수 있어요.</p>
+        <p class="inote">직장인, 학생도 일정에 맞춰 배울 수 있어요. <a href="#owclass" style="color:var(--sea);font-weight:700">반별 카드뉴스 보기 →</a></p>
       </article>
     </div>
     <div class="cdo" style="margin-top:24px"><a class="btn c" href="#contact">수강 상담 신청</a><a class="btn o" href="tel:070-4239-5236">070-4239-5236 전화하기</a></div>
+  </div>
+</section>
+
+<section class="band owsec" id="owclass" aria-labelledby="owTitle">
+  <div class="wrap">
+    <h2 id="owTitle">오픈워터 반별 안내</h2>
+    <p class="lead">내 일정에 맞는 반을 골라 보세요. 카드를 옆으로 넘기면 수업 일정과 교육비를 볼 수 있어요.</p>
+    <div class="tabs" role="tablist" id="owTabs"></div>
+    <p class="owsum" id="owSum"></p>
+    <div class="bwrap">
+      <div class="btrack owtrack" id="owTrack" tabindex="0" aria-label="오픈워터 반별 카드뉴스"></div>
+      <button class="barrow p" id="owPrev" type="button" aria-label="이전 장">‹</button>
+      <button class="barrow n" id="owNext" type="button" aria-label="다음 장">›</button>
+    </div>
+    <div class="cdo"><a class="btn c" href="#contact" data-apply="ow">이 반으로 상담 신청</a><a class="btn o" href="tel:070-4239-5236">070-4239-5236 전화하기</a></div>
   </div>
 </section>
 
@@ -823,7 +845,7 @@ const menu=[
   ["USO 소식",[["교육 소식","#news","","edu"],["투어 소식","#news","","tour"],["장비 소식","#news","","gear"]]],
   ["USO 소개",[["센터 소개","#about"],["슬로건과 교육 목표","#about"],["수상·강사 이력","#about"],["제대로 배워야 하는 이유","#why"],["블로그","https://blog.naver.com/usokoea"]]],
   ["교육시스템",[["단계별 맞춤 교육","#system"],["이론·이러닝 교육","#system"],["수영장·제한수역 실습","#system"],["해양 실습과 사후관리","#system"]]],
-  ["교육과정",[["입문 과정","#courses","entry"],["핵심 과정","#courses","core"],["스페셜티 과정","#courses","spec"],["테크니컬 과정 (TDI)","#courses","tech"],["교육 로드맵","#roadmap"],["수강료·교육 장소","#info"],["상담 및 수강신청","#contact"]]],
+  ["교육과정",[["입문 과정","#courses","entry"],["핵심 과정","#courses","core"],["스페셜티 과정","#courses","spec"],["테크니컬 과정 (TDI)","#courses","tech"],["교육 로드맵","#roadmap"],["수강료·교육 장소","#info"],["오픈워터 반별 안내","#owclass"],["상담 및 수강신청","#contact"]]],
   ["교육 성과",[["SDI 교육 기준","#results"],["블로그 이야기","#blog"]]],
   ["고객센터",[["자주 묻는 질문","#faq"],["상담 신청","#contact"]]]
 ];
@@ -1184,6 +1206,27 @@ startAuto();
   addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-sx;if(!moved&&Math.abs(dx)>5){moved=true;bt.classList.add("drag")}if(moved)bt.scrollLeft=sl-dx});
   addEventListener("pointerup",()=>{if(!down)return;down=false;if(moved){bt.classList.remove("drag");const w=step();bt.scrollTo({left:Math.round(bt.scrollLeft/w)*w,behavior:"smooth"})}});
   bt.addEventListener("click",e=>{if(moved){e.preventDefault();moved=false}},true);
+}
+
+/* 오픈워터 반별 카드뉴스 (img/ow/) */
+{
+  const SETS=[["wd","평일반","화·목 정규반 · 오전/오후 · <b>50만 원</b>",1080],["we","주말반","매월 1·3주 토·일 개강 · 오전/오후 · <b>55만 원</b>",1350],["fr","자유일정반","원하는 날 하루 1회 · 일정 상담 · <b>60만 원</b>",1350]];
+  const tr=$("owTrack");let cur=0;
+  const draw=()=>{const [k,n,sum,h]=SETS[cur];
+    $("owTabs").innerHTML=SETS.map((x,i)=>`<button role="tab" type="button" data-i="${i}" aria-selected="${i===cur}">${x[1]}</button>`).join("");
+    $("owSum").innerHTML=sum;
+    tr.innerHTML=[1,2,3,4,5,6].map(i=>`<a href="img/ow/${k}-${i}.webp" target="_blank" rel="noopener" draggable="false" aria-label="${n} 카드뉴스 ${i}장 크게 보기"><img src="img/ow/${k}-${i}.webp" width="1080" height="${h}" alt="오픈워터 ${n} 안내 ${i}/6" loading="lazy" draggable="false"></a>`).join("");
+    tr.scrollLeft=0};
+  $("owTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cur=+b.dataset.i;draw()}});
+  draw();
+  const step=()=>{const c=tr.querySelector("a");return c?c.offsetWidth+16:340};
+  $("owPrev").addEventListener("click",()=>tr.scrollBy({left:-step(),behavior:"smooth"}));
+  $("owNext").addEventListener("click",()=>tr.scrollBy({left:step(),behavior:"smooth"}));
+  let sx=0,sl=0,down=false,moved=false;
+  tr.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button)return;down=true;moved=false;sx=e.clientX;sl=tr.scrollLeft});
+  addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-sx;if(!moved&&Math.abs(dx)>5){moved=true;tr.classList.add("drag")}if(moved)tr.scrollLeft=sl-dx});
+  addEventListener("pointerup",()=>{if(!down)return;down=false;if(moved){tr.classList.remove("drag");const w=step();tr.scrollTo({left:Math.round(tr.scrollLeft/w)*w,behavior:"smooth"})}});
+  tr.addEventListener("click",e=>{if(moved){e.preventDefault();moved=false}},true);
 }
 
 /* roadmap */

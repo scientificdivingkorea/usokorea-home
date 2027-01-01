@@ -187,6 +187,17 @@ header nav a:hover{background:var(--card);color:var(--sea)}
 .owtrack a{flex:0 0 min(82%,340px);scroll-snap-align:start;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 6px 18px rgba(4,29,56,.08);background:#fff;display:block}
 .owtrack img{display:block;width:100%;height:auto;-webkit-user-drag:none}
 .owsec .cdo{margin-top:8px}
+.owlb{position:fixed;inset:0;z-index:1000;background:#030e1c;display:flex;flex-direction:column}
+.owlb[hidden]{display:none}
+.owlb-top{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;color:#fff;font-weight:700}
+.owlb-x{width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:#041d38;font-size:30px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.owlb-strip{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}
+.owlb-strip::-webkit-scrollbar{display:none}
+.owlb-strip figure{flex:0 0 100%;margin:0;scroll-snap-align:center;display:grid;place-items:center;padding:8px 12px}
+.owlb-strip img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px}
+.owlb-bot{display:flex;justify-content:center;gap:12px;padding:10px 14px calc(14px + env(safe-area-inset-bottom))}
+.owlb-bot button{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font:700 16px "Noto Sans KR",sans-serif;cursor:pointer}
+.owlb-bot .close{background:#fff;color:#041d38;border-color:#fff}
 
 /* blog */
 .blogsec{background:var(--tint)}
@@ -744,6 +755,11 @@ button.ntitle{width:100%;font-family:inherit;cursor:pointer;text-align:left}
       <button class="barrow p" id="owPrev" type="button" aria-label="이전 장">‹</button>
       <button class="barrow n" id="owNext" type="button" aria-label="다음 장">›</button>
     </div>
+    <div class="owlb" id="owLb" hidden role="dialog" aria-modal="true" aria-label="카드뉴스 크게 보기">
+      <div class="owlb-top"><span id="owLbCount"></span><button class="owlb-x" id="owLbX" type="button" aria-label="닫기">×</button></div>
+      <div class="owlb-strip" id="owLbStrip"></div>
+      <div class="owlb-bot"><button type="button" id="owLbPrev">‹ 이전</button><button type="button" class="close" id="owLbClose">닫기</button><button type="button" id="owLbNext">다음 ›</button></div>
+    </div>
     <div class="cdo"><a class="btn c" href="#contact" data-apply="ow">이 반으로 상담 신청</a><a class="btn o" href="tel:070-4239-5236">070-4239-5236 전화하기</a></div>
   </div>
 </section>
@@ -1216,7 +1232,7 @@ startAuto();
   const draw=()=>{const [k,n,sum,h]=SETS[cur];
     $("owTabs").innerHTML=SETS.map((x,i)=>`<button role="tab" type="button" data-i="${i}" aria-selected="${i===cur}">${x[1]}</button>`).join("");
     $("owSum").innerHTML=sum;
-    tr.innerHTML=[1,2,3,4,5,6].map(i=>`<a href="img/ow/${k}-${i}.webp" target="_blank" rel="noopener" draggable="false" aria-label="${n} 카드뉴스 ${i}장 크게 보기"><img src="img/ow/${k}-${i}.webp" width="1080" height="${h}" alt="오픈워터 ${n} 안내 ${i}/6" loading="lazy" draggable="false"></a>`).join("");
+    tr.innerHTML=[1,2,3,4,5,6].map(i=>`<a href="img/ow/${k}-${i}.webp" data-i="${i-1}" draggable="false" aria-label="${n} 카드뉴스 ${i}장 크게 보기"><img src="img/ow/${k}-${i}.webp" width="1080" height="${h}" alt="오픈워터 ${n} 안내 ${i}/6" loading="lazy" draggable="false"></a>`).join("");
     tr.scrollLeft=0};
   $("owTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cur=+b.dataset.i;draw()}});
   draw();
@@ -1228,6 +1244,23 @@ startAuto();
   addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-sx;if(!moved&&Math.abs(dx)>5){moved=true;tr.classList.add("drag")}if(moved)tr.scrollLeft=sl-dx});
   addEventListener("pointerup",()=>{if(!down)return;down=false;if(moved){tr.classList.remove("drag");const w=step();tr.scrollTo({left:Math.round(tr.scrollLeft/w)*w,behavior:"smooth"})}});
   tr.addEventListener("click",e=>{if(moved){e.preventDefault();moved=false}},true);
+  /* 크게 보기: × / 닫기 / 휴대폰 뒤로가기 / Esc 로 닫혀요 */
+  const lb=$("owLb"),st=$("owLbStrip");let last=null;
+  const cnt=()=>{const i=Math.round(st.scrollLeft/(st.clientWidth||1));$("owLbCount").textContent=`${SETS[cur][1]} ${i+1} / 6`};
+  const open=i=>{const k=SETS[cur][0];last=document.activeElement;
+    st.innerHTML=[1,2,3,4,5,6].map(n=>`<figure><img src="img/ow/${k}-${n}.webp" alt="오픈워터 ${SETS[cur][1]} 안내 ${n}/6"></figure>`).join("");
+    lb.hidden=false;document.body.style.overflow="hidden";st.scrollLeft=i*st.clientWidth;cnt();$("owLbX").focus();
+    if(history.state?.owlb!==1)history.pushState({owlb:1},"")};
+  const shut=()=>{if(lb.hidden)return;lb.hidden=true;document.body.style.overflow="";st.innerHTML="";last&&last.focus&&last.focus()};
+  const close=()=>{if(history.state?.owlb===1)history.back();else shut()};
+  addEventListener("popstate",shut);
+  tr.addEventListener("click",e=>{const a=e.target.closest("a[data-i]");if(!a||e.defaultPrevented)return;e.preventDefault();open(+a.dataset.i)});
+  $("owLbX").addEventListener("click",close);$("owLbClose").addEventListener("click",close);
+  $("owLbPrev").addEventListener("click",()=>st.scrollBy({left:-st.clientWidth,behavior:"smooth"}));
+  $("owLbNext").addEventListener("click",()=>st.scrollBy({left:st.clientWidth,behavior:"smooth"}));
+  st.addEventListener("scroll",cnt,{passive:true});
+  lb.addEventListener("click",e=>{if(e.target===st||e.target.tagName==="FIGURE")close()});
+  addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")close();if(e.key==="ArrowRight")$("owLbNext").click();if(e.key==="ArrowLeft")$("owLbPrev").click()});
 }
 
 /* roadmap */

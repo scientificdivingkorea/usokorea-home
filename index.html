@@ -1206,7 +1206,7 @@ startAuto();
   /* Supabase 연결: config.js 에 주소와 공개 키를 넣으면 동작해요. */
   const CFG=window.USO_CONFIG||{},BUCKET="notice-images",CACHE_KEY="uso:notices:v1";
   const ok=CFG.supabaseUrl&&CFG.supabaseAnonKey&&window.supabase;
-  const fromRow=r=>({id:r.id,cat:r.cat,title:r.title,sub:r.sub||"",body:r.body||"",date:r.date||"",link:r.link||"",pinned:!!r.pinned,imgs:(Array.isArray(r.img_paths)&&r.img_paths.length?r.img_paths:r.img_path?[r.img_path]:[]).map(path=>({path,url:sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl})),createdAt:Date.parse(r.created_at)||0});
+  const fromRow=r=>({id:r.id,cat:r.cat,title:r.title,sub:r.sub||"",body:r.body||"",date:r.date||"",link:r.link||"",pinned:!!r.pinned,imgs:(Array.isArray(r.img_paths)&&r.img_paths.length?r.img_paths:r.img_path?[r.img_path]:[]).map(path=>({path,url:/^site:img\/[\w\/.-]+$/.test(path)?path.slice(5):sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl})),createdAt:Date.parse(r.created_at)||0});
   const showCached=msg=>{try{const c=JSON.parse(localStorage.getItem(CACHE_KEY)||"null");if(c&&c.length){posts=c;loaded=true;loadErr="";drawNews();return true}}catch(e){}loaded=true;loadErr=msg;drawNews();return false};
   if(!ok){showCached("소식 게시판을 준비하고 있어요. 네이버 블로그에서도 소식을 볼 수 있어요.");return}
   const sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey);
@@ -1244,7 +1244,7 @@ startAuto();
   /* 이미지 줄이기: 휴대폰 사진도 가볍게 (긴 변 1600px, JPEG) */
   const shrink=f=>new Promise(res=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b||f),"image/jpeg",.85)};im.onerror=()=>res(f);im.src=u});
   const newPath=()=>`${new Date().toISOString().slice(0,7)}/${Date.now().toString(36)}${Math.random().toString(36).slice(2,6)}.jpg`;
-  const dropFiles=paths=>{if(paths.length)sb.storage.from(BUCKET).remove(paths).catch(()=>{})};
+  const dropFiles=paths=>{paths=paths.filter(p=>!p.startsWith("site:"));if(paths.length)sb.storage.from(BUCKET).remove(paths).catch(()=>{})};
   NSTORE.save=async(id,rec,imgs,m)=>{
     const todo=imgs.filter(x=>x.file).length;let done=0;const paths=[],uploaded=[];
     try{for(const x of imgs){

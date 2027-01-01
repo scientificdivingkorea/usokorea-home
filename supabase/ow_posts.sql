@@ -7,7 +7,7 @@ values
 
 - 개강: 매월 1·3주 주말
 - 수업: 토요일 수영장 2회(오전+오후), 일요일 수영장 2회(오전+오후), 토·일 중 수영장 1회(오전), 해양실습
-- 교육 장소: 인천 송도 잠수풀, 파라다이브, 문학 박태환 수영장(3월부터)
+- 교육 장소: LNG 송도 잠수풀, 시흥 파라다이브, 문학 박태환 수영장 잠수풀(3월부터)
 - 교육비: 550,000원
 - 친구와 함께 신청하면 2명 5%, 3명 10% 할인 + 장비 렌탈 무료
 
@@ -20,7 +20,7 @@ array['site:img/ow/we-1.webp','site:img/ow/we-2.webp','site:img/ow/we-3.webp','s
 
 - 수업: 원하는 날 하루 1회, 수영장 1~5회차 후 해양실습
 - 일정: 1타 강사와 날짜·시간을 직접 상의해서 정해요
-- 교육 장소: 인천 송도 잠수풀, 파라다이브, 문학 박태환 수영장(3월부터)
+- 교육 장소: LNG 송도 잠수풀, 시흥 파라다이브, 문학 박태환 수영장 잠수풀(3월부터)
 - 교육비: 600,000원
 - 친구와 함께 신청하면 2명 5%, 3명 10% 할인 + 장비 렌탈 무료
 
@@ -28,3 +28,9 @@ array['site:img/ow/we-1.webp','site:img/ow/we-2.webp','site:img/ow/we-3.webp','s
 '2027-01-01', '', true,
 array['site:img/ow/fr-1.webp','site:img/ow/fr-2.webp','site:img/ow/fr-3.webp','site:img/ow/fr-4.webp','site:img/ow/fr-5.webp','site:img/ow/fr-6.webp'],
 'site:img/ow/fr-1.webp');
+
+-- 이미 올린 평일반 글의 사진을 수정된 카드뉴스(교육 장소 이름 수정)로 바꾸기
+update public.notices
+set img_paths = array['site:img/ow/wd-1.webp','site:img/ow/wd-2.webp','site:img/ow/wd-3.webp','site:img/ow/wd-4.webp','site:img/ow/wd-5.webp','site:img/ow/wd-6.webp'],
+    img_path = 'site:img/ow/wd-1.webp'
+where id = '3c9af2f6-8662-4536-9363-8be61ab5c09c';

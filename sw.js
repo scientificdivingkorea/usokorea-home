@@ -1,5 +1,5 @@
 // 오프라인에서도 열리게 하고, 인터넷이 되면 항상 최신 버전을 먼저 받아옵니다.
-const VERSION = 'edec383e05';
+const VERSION = '69cae986db';
 const CACHE = 'uso-' + VERSION;
 const CORE = ['./', './index.html', './config.js', './vendor/supabase.js', './logo.png', './img/udt-seal.webp', './manifest.webmanifest', './icons/icon-192.png'];
 
